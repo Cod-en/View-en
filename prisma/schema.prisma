@@ -242,7 +242,7 @@ model Notification {
   read      Boolean           @default(false)
   type      NOTIFICATIONTYPE
   class     NOTIFICATIONCLASS
-  content   String
+  content   String[]
   link      String?
   userId    String
   updatedAt DateTime          @updatedAt

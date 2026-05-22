@@ -24,12 +24,12 @@ exports.Prisma = Prisma
 exports.$Enums = {}
 
 /**
- * Prisma Client JS version: 7.2.0
- * Query Engine version: 0c8ef2ce45c83248ab3df073180d5eda9e8be7a3
+ * Prisma Client JS version: 7.8.0
+ * Query Engine version: 3c6e192761c0362d496ed980de936e2f3cebcd3a
  */
 Prisma.prismaVersion = {
-  client: "7.2.0",
-  engine: "0c8ef2ce45c83248ab3df073180d5eda9e8be7a3"
+  client: "7.8.0",
+  engine: "3c6e192761c0362d496ed980de936e2f3cebcd3a"
 }
 
 Prisma.PrismaClientKnownRequestError = () => {
@@ -274,6 +274,7 @@ exports.Prisma.OrgSubscriptionsScalarFieldEnum = {
   maxMembers: 'maxMembers',
   editors: 'editors',
   price: 'price',
+  discount: 'discount',
   maxViewKeys: 'maxViewKeys',
   id: 'id',
   tag: 'tag'
@@ -283,6 +284,7 @@ exports.Prisma.ProjectSubscriptionsScalarFieldEnum = {
   maxMembers: 'maxMembers',
   editors: 'editors',
   price: 'price',
+  discount: 'discount',
   maxViewKeys: 'maxViewKeys',
   id: 'id',
   tag: 'tag'
@@ -334,6 +336,7 @@ exports.Prisma.ProjectScalarFieldEnum = {
 exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  subname: 'subname',
   icon: 'icon',
   email: 'email',
   password: 'password',

@@ -316,7 +316,9 @@ export const NOTIFICATIONCLASS: typeof $Enums.NOTIFICATIONCLASS
  * Type-safe database client for TypeScript & Node.js
  * @example
  * ```
- * const prisma = new PrismaClient()
+ * const prisma = new PrismaClient({
+ *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+ * })
  * // Fetch zero or more Payments
  * const payments = await prisma.payment.findMany()
  * ```
@@ -337,7 +339,9 @@ export class PrismaClient<
    * Type-safe database client for TypeScript & Node.js
    * @example
    * ```
-   * const prisma = new PrismaClient()
+   * const prisma = new PrismaClient({
+   *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+   * })
    * // Fetch zero or more Payments
    * const payments = await prisma.payment.findMany()
    * ```
@@ -417,9 +421,9 @@ export class PrismaClient<
    * ])
    * ```
    * 
-   * Read more in our [docs](https://www.prisma.io/docs/concepts/components/prisma-client/transactions).
+   * Read more in our [docs](https://www.prisma.io/docs/orm/prisma-client/queries/transactions).
    */
-  $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
+  $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
 
   $transaction<R>(fn: (prisma: Omit<PrismaClient, runtime.ITXClientDenyList>) => $Utils.JsPromise<R>, options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<R>
 
@@ -686,8 +690,8 @@ export namespace Prisma {
   export import Exact = $Public.Exact
 
   /**
-   * Prisma Client JS version: 7.2.0
-   * Query Engine version: 0c8ef2ce45c83248ab3df073180d5eda9e8be7a3
+   * Prisma Client JS version: 7.8.0
+   * Query Engine version: 3c6e192761c0362d496ed980de936e2f3cebcd3a
    */
   export type PrismaVersion = {
     client: string
@@ -4139,6 +4143,11 @@ export namespace Prisma {
      * Skip the first `n` Payments.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Payments.
+     */
     distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
   }
 
@@ -5235,6 +5244,11 @@ export namespace Prisma {
      * Skip the first `n` Logs.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Logs.
+     */
     distinct?: LogsScalarFieldEnum | LogsScalarFieldEnum[]
   }
 
@@ -6267,6 +6281,11 @@ export namespace Prisma {
      * Skip the first `n` FAQS.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FAQS.
+     */
     distinct?: FAQScalarFieldEnum | FAQScalarFieldEnum[]
   }
 
@@ -7284,6 +7303,11 @@ export namespace Prisma {
      * Skip the first `n` ViewKeys.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ViewKeys.
+     */
     distinct?: ViewKeyScalarFieldEnum | ViewKeyScalarFieldEnum[]
   }
 
@@ -8342,6 +8366,11 @@ export namespace Prisma {
      * Skip the first `n` orgMembers.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of orgMembers.
+     */
     distinct?: OrgMemberScalarFieldEnum | OrgMemberScalarFieldEnum[]
   }
 
@@ -9400,6 +9429,11 @@ export namespace Prisma {
      * Skip the first `n` projectMembers.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of projectMembers.
+     */
     distinct?: ProjectMemberScalarFieldEnum | ProjectMemberScalarFieldEnum[]
   }
 
@@ -10464,6 +10498,11 @@ export namespace Prisma {
      * Skip the first `n` chatMembers.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of chatMembers.
+     */
     distinct?: ChatMemberScalarFieldEnum | ChatMemberScalarFieldEnum[]
   }
 
@@ -11533,6 +11572,11 @@ export namespace Prisma {
      * Skip the first `n` Docs.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Docs.
+     */
     distinct?: DocsScalarFieldEnum | DocsScalarFieldEnum[]
   }
 
@@ -12550,6 +12594,11 @@ export namespace Prisma {
      * Skip the first `n` Helps.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Helps.
+     */
     distinct?: HelpScalarFieldEnum | HelpScalarFieldEnum[]
   }
 
@@ -13593,6 +13642,11 @@ export namespace Prisma {
      * Skip the first `n` Chats.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Chats.
+     */
     distinct?: ChatsScalarFieldEnum | ChatsScalarFieldEnum[]
   }
 
@@ -14764,6 +14818,11 @@ export namespace Prisma {
      * Skip the first `n` Messages.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Messages.
+     */
     distinct?: MessageScalarFieldEnum | MessageScalarFieldEnum[]
   }
 
@@ -15873,6 +15932,11 @@ export namespace Prisma {
      * Skip the first `n` Contacts.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Contacts.
+     */
     distinct?: ContactsScalarFieldEnum | ContactsScalarFieldEnum[]
   }
 
@@ -16955,6 +17019,11 @@ export namespace Prisma {
      * Skip the first `n` Notifications.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
     distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
   }
 
@@ -18051,6 +18120,11 @@ export namespace Prisma {
      * Skip the first `n` OTPS.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OTPS.
+     */
     distinct?: OTPScalarFieldEnum | OTPScalarFieldEnum[]
   }
 
@@ -19154,6 +19228,11 @@ export namespace Prisma {
      * Skip the first `n` Activities.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Activities.
+     */
     distinct?: ActivityScalarFieldEnum | ActivityScalarFieldEnum[]
   }
 
@@ -19426,6 +19505,7 @@ export namespace Prisma {
     maxMembers: number | null
     editors: number | null
     price: number | null
+    discount: number | null
     maxViewKeys: number | null
   }
 
@@ -19433,6 +19513,7 @@ export namespace Prisma {
     maxMembers: number | null
     editors: number | null
     price: number | null
+    discount: number | null
     maxViewKeys: number | null
   }
 
@@ -19440,6 +19521,7 @@ export namespace Prisma {
     maxMembers: number | null
     editors: number | null
     price: number | null
+    discount: number | null
     maxViewKeys: number | null
     id: string | null
     tag: $Enums.SubscriptionTags | null
@@ -19449,6 +19531,7 @@ export namespace Prisma {
     maxMembers: number | null
     editors: number | null
     price: number | null
+    discount: number | null
     maxViewKeys: number | null
     id: string | null
     tag: $Enums.SubscriptionTags | null
@@ -19458,6 +19541,7 @@ export namespace Prisma {
     maxMembers: number
     editors: number
     price: number
+    discount: number
     maxViewKeys: number
     id: number
     tag: number
@@ -19469,6 +19553,7 @@ export namespace Prisma {
     maxMembers?: true
     editors?: true
     price?: true
+    discount?: true
     maxViewKeys?: true
   }
 
@@ -19476,6 +19561,7 @@ export namespace Prisma {
     maxMembers?: true
     editors?: true
     price?: true
+    discount?: true
     maxViewKeys?: true
   }
 
@@ -19483,6 +19569,7 @@ export namespace Prisma {
     maxMembers?: true
     editors?: true
     price?: true
+    discount?: true
     maxViewKeys?: true
     id?: true
     tag?: true
@@ -19492,6 +19579,7 @@ export namespace Prisma {
     maxMembers?: true
     editors?: true
     price?: true
+    discount?: true
     maxViewKeys?: true
     id?: true
     tag?: true
@@ -19501,6 +19589,7 @@ export namespace Prisma {
     maxMembers?: true
     editors?: true
     price?: true
+    discount?: true
     maxViewKeys?: true
     id?: true
     tag?: true
@@ -19597,6 +19686,7 @@ export namespace Prisma {
     maxMembers: number
     editors: number
     price: number
+    discount: number
     maxViewKeys: number | null
     id: string
     tag: $Enums.SubscriptionTags
@@ -19625,6 +19715,7 @@ export namespace Prisma {
     maxMembers?: boolean
     editors?: boolean
     price?: boolean
+    discount?: boolean
     maxViewKeys?: boolean
     id?: boolean
     tag?: boolean
@@ -19636,6 +19727,7 @@ export namespace Prisma {
     maxMembers?: boolean
     editors?: boolean
     price?: boolean
+    discount?: boolean
     maxViewKeys?: boolean
     id?: boolean
     tag?: boolean
@@ -19645,6 +19737,7 @@ export namespace Prisma {
     maxMembers?: boolean
     editors?: boolean
     price?: boolean
+    discount?: boolean
     maxViewKeys?: boolean
     id?: boolean
     tag?: boolean
@@ -19654,12 +19747,13 @@ export namespace Prisma {
     maxMembers?: boolean
     editors?: boolean
     price?: boolean
+    discount?: boolean
     maxViewKeys?: boolean
     id?: boolean
     tag?: boolean
   }
 
-  export type OrgSubscriptionsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"maxMembers" | "editors" | "price" | "maxViewKeys" | "id" | "tag", ExtArgs["result"]["orgSubscriptions"]>
+  export type OrgSubscriptionsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"maxMembers" | "editors" | "price" | "discount" | "maxViewKeys" | "id" | "tag", ExtArgs["result"]["orgSubscriptions"]>
   export type OrgSubscriptionsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     users?: boolean | OrgSubscriptions$usersArgs<ExtArgs>
     _count?: boolean | OrgSubscriptionsCountOutputTypeDefaultArgs<ExtArgs>
@@ -19676,6 +19770,7 @@ export namespace Prisma {
       maxMembers: number
       editors: number
       price: number
+      discount: number
       maxViewKeys: number | null
       id: string
       tag: $Enums.SubscriptionTags
@@ -20106,6 +20201,7 @@ export namespace Prisma {
     readonly maxMembers: FieldRef<"OrgSubscriptions", 'Int'>
     readonly editors: FieldRef<"OrgSubscriptions", 'Int'>
     readonly price: FieldRef<"OrgSubscriptions", 'Int'>
+    readonly discount: FieldRef<"OrgSubscriptions", 'Int'>
     readonly maxViewKeys: FieldRef<"OrgSubscriptions", 'Int'>
     readonly id: FieldRef<"OrgSubscriptions", 'String'>
     readonly tag: FieldRef<"OrgSubscriptions", 'SubscriptionTags'>
@@ -20305,6 +20401,11 @@ export namespace Prisma {
      * Skip the first `n` OrgSubscriptions.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrgSubscriptions.
+     */
     distinct?: OrgSubscriptionsScalarFieldEnum | OrgSubscriptionsScalarFieldEnum[]
   }
 
@@ -20555,6 +20656,7 @@ export namespace Prisma {
     maxMembers: number | null
     editors: number | null
     price: number | null
+    discount: number | null
     maxViewKeys: number | null
   }
 
@@ -20562,6 +20664,7 @@ export namespace Prisma {
     maxMembers: number | null
     editors: number | null
     price: number | null
+    discount: number | null
     maxViewKeys: number | null
   }
 
@@ -20569,6 +20672,7 @@ export namespace Prisma {
     maxMembers: number | null
     editors: number | null
     price: number | null
+    discount: number | null
     maxViewKeys: number | null
     id: string | null
     tag: $Enums.SubscriptionTags | null
@@ -20578,6 +20682,7 @@ export namespace Prisma {
     maxMembers: number | null
     editors: number | null
     price: number | null
+    discount: number | null
     maxViewKeys: number | null
     id: string | null
     tag: $Enums.SubscriptionTags | null
@@ -20587,6 +20692,7 @@ export namespace Prisma {
     maxMembers: number
     editors: number
     price: number
+    discount: number
     maxViewKeys: number
     id: number
     tag: number
@@ -20598,6 +20704,7 @@ export namespace Prisma {
     maxMembers?: true
     editors?: true
     price?: true
+    discount?: true
     maxViewKeys?: true
   }
 
@@ -20605,6 +20712,7 @@ export namespace Prisma {
     maxMembers?: true
     editors?: true
     price?: true
+    discount?: true
     maxViewKeys?: true
   }
 
@@ -20612,6 +20720,7 @@ export namespace Prisma {
     maxMembers?: true
     editors?: true
     price?: true
+    discount?: true
     maxViewKeys?: true
     id?: true
     tag?: true
@@ -20621,6 +20730,7 @@ export namespace Prisma {
     maxMembers?: true
     editors?: true
     price?: true
+    discount?: true
     maxViewKeys?: true
     id?: true
     tag?: true
@@ -20630,6 +20740,7 @@ export namespace Prisma {
     maxMembers?: true
     editors?: true
     price?: true
+    discount?: true
     maxViewKeys?: true
     id?: true
     tag?: true
@@ -20726,6 +20837,7 @@ export namespace Prisma {
     maxMembers: number
     editors: number
     price: number
+    discount: number
     maxViewKeys: number | null
     id: string
     tag: $Enums.SubscriptionTags
@@ -20754,6 +20866,7 @@ export namespace Prisma {
     maxMembers?: boolean
     editors?: boolean
     price?: boolean
+    discount?: boolean
     maxViewKeys?: boolean
     id?: boolean
     tag?: boolean
@@ -20765,6 +20878,7 @@ export namespace Prisma {
     maxMembers?: boolean
     editors?: boolean
     price?: boolean
+    discount?: boolean
     maxViewKeys?: boolean
     id?: boolean
     tag?: boolean
@@ -20774,6 +20888,7 @@ export namespace Prisma {
     maxMembers?: boolean
     editors?: boolean
     price?: boolean
+    discount?: boolean
     maxViewKeys?: boolean
     id?: boolean
     tag?: boolean
@@ -20783,12 +20898,13 @@ export namespace Prisma {
     maxMembers?: boolean
     editors?: boolean
     price?: boolean
+    discount?: boolean
     maxViewKeys?: boolean
     id?: boolean
     tag?: boolean
   }
 
-  export type ProjectSubscriptionsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"maxMembers" | "editors" | "price" | "maxViewKeys" | "id" | "tag", ExtArgs["result"]["projectSubscriptions"]>
+  export type ProjectSubscriptionsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"maxMembers" | "editors" | "price" | "discount" | "maxViewKeys" | "id" | "tag", ExtArgs["result"]["projectSubscriptions"]>
   export type ProjectSubscriptionsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectSubscriptions$projectArgs<ExtArgs>
     _count?: boolean | ProjectSubscriptionsCountOutputTypeDefaultArgs<ExtArgs>
@@ -20805,6 +20921,7 @@ export namespace Prisma {
       maxMembers: number
       editors: number
       price: number
+      discount: number
       maxViewKeys: number | null
       id: string
       tag: $Enums.SubscriptionTags
@@ -21235,6 +21352,7 @@ export namespace Prisma {
     readonly maxMembers: FieldRef<"ProjectSubscriptions", 'Int'>
     readonly editors: FieldRef<"ProjectSubscriptions", 'Int'>
     readonly price: FieldRef<"ProjectSubscriptions", 'Int'>
+    readonly discount: FieldRef<"ProjectSubscriptions", 'Int'>
     readonly maxViewKeys: FieldRef<"ProjectSubscriptions", 'Int'>
     readonly id: FieldRef<"ProjectSubscriptions", 'String'>
     readonly tag: FieldRef<"ProjectSubscriptions", 'SubscriptionTags'>
@@ -21434,6 +21552,11 @@ export namespace Prisma {
      * Skip the first `n` ProjectSubscriptions.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProjectSubscriptions.
+     */
     distinct?: ProjectSubscriptionsScalarFieldEnum | ProjectSubscriptionsScalarFieldEnum[]
   }
 
@@ -22521,6 +22644,11 @@ export namespace Prisma {
      * Skip the first `n` Sandboxes.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Sandboxes.
+     */
     distinct?: SandboxScalarFieldEnum | SandboxScalarFieldEnum[]
   }
 
@@ -23658,6 +23786,11 @@ export namespace Prisma {
      * Skip the first `n` Codes.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Codes.
+     */
     distinct?: CodeScalarFieldEnum | CodeScalarFieldEnum[]
   }
 
@@ -25016,6 +25149,11 @@ export namespace Prisma {
      * Skip the first `n` Projects.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Projects.
+     */
     distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
   }
 
@@ -25434,22 +25572,21 @@ export namespace Prisma {
   }
 
   export type UserAvgAggregateOutputType = {
-    passkey: number | null
     streak: number | null
   }
 
   export type UserSumAggregateOutputType = {
-    passkey: number | null
     streak: number | null
   }
 
   export type UserMinAggregateOutputType = {
     id: string | null
     name: string | null
+    subname: string | null
     icon: string | null
     email: string | null
     password: string | null
-    passkey: number | null
+    passkey: string | null
     type: $Enums.Type | null
     visible: boolean | null
     blurred: boolean | null
@@ -25465,10 +25602,11 @@ export namespace Prisma {
   export type UserMaxAggregateOutputType = {
     id: string | null
     name: string | null
+    subname: string | null
     icon: string | null
     email: string | null
     password: string | null
-    passkey: number | null
+    passkey: string | null
     type: $Enums.Type | null
     visible: boolean | null
     blurred: boolean | null
@@ -25484,6 +25622,7 @@ export namespace Prisma {
   export type UserCountAggregateOutputType = {
     id: number
     name: number
+    subname: number
     icon: number
     email: number
     password: number
@@ -25503,18 +25642,17 @@ export namespace Prisma {
 
 
   export type UserAvgAggregateInputType = {
-    passkey?: true
     streak?: true
   }
 
   export type UserSumAggregateInputType = {
-    passkey?: true
     streak?: true
   }
 
   export type UserMinAggregateInputType = {
     id?: true
     name?: true
+    subname?: true
     icon?: true
     email?: true
     password?: true
@@ -25534,6 +25672,7 @@ export namespace Prisma {
   export type UserMaxAggregateInputType = {
     id?: true
     name?: true
+    subname?: true
     icon?: true
     email?: true
     password?: true
@@ -25553,6 +25692,7 @@ export namespace Prisma {
   export type UserCountAggregateInputType = {
     id?: true
     name?: true
+    subname?: true
     icon?: true
     email?: true
     password?: true
@@ -25659,10 +25799,11 @@ export namespace Prisma {
   export type UserGroupByOutputType = {
     id: string
     name: string
+    subname: string
     icon: string | null
     email: string | null
     password: string
-    passkey: number | null
+    passkey: string | null
     type: $Enums.Type
     visible: boolean
     blurred: boolean
@@ -25697,6 +25838,7 @@ export namespace Prisma {
   export type userSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    subname?: boolean
     icon?: boolean
     email?: boolean
     password?: boolean
@@ -25724,6 +25866,7 @@ export namespace Prisma {
   export type userSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    subname?: boolean
     icon?: boolean
     email?: boolean
     password?: boolean
@@ -25744,6 +25887,7 @@ export namespace Prisma {
   export type userSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    subname?: boolean
     icon?: boolean
     email?: boolean
     password?: boolean
@@ -25764,6 +25908,7 @@ export namespace Prisma {
   export type userSelectScalar = {
     id?: boolean
     name?: boolean
+    subname?: boolean
     icon?: boolean
     email?: boolean
     password?: boolean
@@ -25780,7 +25925,7 @@ export namespace Prisma {
     streak?: boolean
   }
 
-  export type userOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "icon" | "email" | "password" | "passkey" | "type" | "visible" | "blurred" | "provider" | "updatedAt" | "createdAt" | "inMist" | "tag" | "expiry" | "streak", ExtArgs["result"]["user"]>
+  export type userOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "subname" | "icon" | "email" | "password" | "passkey" | "type" | "visible" | "blurred" | "provider" | "updatedAt" | "createdAt" | "inMist" | "tag" | "expiry" | "streak", ExtArgs["result"]["user"]>
   export type userInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     activities?: boolean | user$activitiesArgs<ExtArgs>
     notifications?: boolean | user$notificationsArgs<ExtArgs>
@@ -25812,10 +25957,11 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       name: string
+      subname: string
       icon: string | null
       email: string | null
       password: string
-      passkey: number | null
+      passkey: string | null
       type: $Enums.Type
       visible: boolean
       blurred: boolean
@@ -26262,10 +26408,11 @@ export namespace Prisma {
   interface userFieldRefs {
     readonly id: FieldRef<"user", 'String'>
     readonly name: FieldRef<"user", 'String'>
+    readonly subname: FieldRef<"user", 'String'>
     readonly icon: FieldRef<"user", 'String'>
     readonly email: FieldRef<"user", 'String'>
     readonly password: FieldRef<"user", 'String'>
-    readonly passkey: FieldRef<"user", 'Int'>
+    readonly passkey: FieldRef<"user", 'String'>
     readonly type: FieldRef<"user", 'Type'>
     readonly visible: FieldRef<"user", 'Boolean'>
     readonly blurred: FieldRef<"user", 'Boolean'>
@@ -26472,6 +26619,11 @@ export namespace Prisma {
      * Skip the first `n` users.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of users.
+     */
     distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
   }
 
@@ -27066,6 +27218,7 @@ export namespace Prisma {
     maxMembers: 'maxMembers',
     editors: 'editors',
     price: 'price',
+    discount: 'discount',
     maxViewKeys: 'maxViewKeys',
     id: 'id',
     tag: 'tag'
@@ -27078,6 +27231,7 @@ export namespace Prisma {
     maxMembers: 'maxMembers',
     editors: 'editors',
     price: 'price',
+    discount: 'discount',
     maxViewKeys: 'maxViewKeys',
     id: 'id',
     tag: 'tag'
@@ -27141,6 +27295,7 @@ export namespace Prisma {
   export const UserScalarFieldEnum: {
     id: 'id',
     name: 'name',
+    subname: 'subname',
     icon: 'icon',
     email: 'email',
     password: 'password',
@@ -28432,6 +28587,7 @@ export namespace Prisma {
     maxMembers?: IntFilter<"OrgSubscriptions"> | number
     editors?: IntFilter<"OrgSubscriptions"> | number
     price?: IntFilter<"OrgSubscriptions"> | number
+    discount?: IntFilter<"OrgSubscriptions"> | number
     maxViewKeys?: IntNullableFilter<"OrgSubscriptions"> | number | null
     id?: StringFilter<"OrgSubscriptions"> | string
     tag?: EnumSubscriptionTagsFilter<"OrgSubscriptions"> | $Enums.SubscriptionTags
@@ -28442,6 +28598,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrderInput | SortOrder
     id?: SortOrder
     tag?: SortOrder
@@ -28457,6 +28614,7 @@ export namespace Prisma {
     maxMembers?: IntFilter<"OrgSubscriptions"> | number
     editors?: IntFilter<"OrgSubscriptions"> | number
     price?: IntFilter<"OrgSubscriptions"> | number
+    discount?: IntFilter<"OrgSubscriptions"> | number
     maxViewKeys?: IntNullableFilter<"OrgSubscriptions"> | number | null
     users?: UserListRelationFilter
   }, "id" | "tag">
@@ -28465,6 +28623,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrderInput | SortOrder
     id?: SortOrder
     tag?: SortOrder
@@ -28482,6 +28641,7 @@ export namespace Prisma {
     maxMembers?: IntWithAggregatesFilter<"OrgSubscriptions"> | number
     editors?: IntWithAggregatesFilter<"OrgSubscriptions"> | number
     price?: IntWithAggregatesFilter<"OrgSubscriptions"> | number
+    discount?: IntWithAggregatesFilter<"OrgSubscriptions"> | number
     maxViewKeys?: IntNullableWithAggregatesFilter<"OrgSubscriptions"> | number | null
     id?: StringWithAggregatesFilter<"OrgSubscriptions"> | string
     tag?: EnumSubscriptionTagsWithAggregatesFilter<"OrgSubscriptions"> | $Enums.SubscriptionTags
@@ -28494,6 +28654,7 @@ export namespace Prisma {
     maxMembers?: IntFilter<"ProjectSubscriptions"> | number
     editors?: IntFilter<"ProjectSubscriptions"> | number
     price?: IntFilter<"ProjectSubscriptions"> | number
+    discount?: IntFilter<"ProjectSubscriptions"> | number
     maxViewKeys?: IntNullableFilter<"ProjectSubscriptions"> | number | null
     id?: StringFilter<"ProjectSubscriptions"> | string
     tag?: EnumSubscriptionTagsFilter<"ProjectSubscriptions"> | $Enums.SubscriptionTags
@@ -28504,6 +28665,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrderInput | SortOrder
     id?: SortOrder
     tag?: SortOrder
@@ -28519,6 +28681,7 @@ export namespace Prisma {
     maxMembers?: IntFilter<"ProjectSubscriptions"> | number
     editors?: IntFilter<"ProjectSubscriptions"> | number
     price?: IntFilter<"ProjectSubscriptions"> | number
+    discount?: IntFilter<"ProjectSubscriptions"> | number
     maxViewKeys?: IntNullableFilter<"ProjectSubscriptions"> | number | null
     project?: ProjectListRelationFilter
   }, "id" | "tag">
@@ -28527,6 +28690,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrderInput | SortOrder
     id?: SortOrder
     tag?: SortOrder
@@ -28544,6 +28708,7 @@ export namespace Prisma {
     maxMembers?: IntWithAggregatesFilter<"ProjectSubscriptions"> | number
     editors?: IntWithAggregatesFilter<"ProjectSubscriptions"> | number
     price?: IntWithAggregatesFilter<"ProjectSubscriptions"> | number
+    discount?: IntWithAggregatesFilter<"ProjectSubscriptions"> | number
     maxViewKeys?: IntNullableWithAggregatesFilter<"ProjectSubscriptions"> | number | null
     id?: StringWithAggregatesFilter<"ProjectSubscriptions"> | string
     tag?: EnumSubscriptionTagsWithAggregatesFilter<"ProjectSubscriptions"> | $Enums.SubscriptionTags
@@ -28848,10 +29013,11 @@ export namespace Prisma {
     NOT?: userWhereInput | userWhereInput[]
     id?: StringFilter<"user"> | string
     name?: StringFilter<"user"> | string
+    subname?: StringFilter<"user"> | string
     icon?: StringNullableFilter<"user"> | string | null
     email?: StringNullableFilter<"user"> | string | null
     password?: StringFilter<"user"> | string
-    passkey?: IntNullableFilter<"user"> | number | null
+    passkey?: StringNullableFilter<"user"> | string | null
     type?: EnumTypeFilter<"user"> | $Enums.Type
     visible?: BoolFilter<"user"> | boolean
     blurred?: BoolFilter<"user"> | boolean
@@ -28874,6 +29040,7 @@ export namespace Prisma {
   export type userOrderByWithRelationInput = {
     id?: SortOrder
     name?: SortOrder
+    subname?: SortOrder
     icon?: SortOrderInput | SortOrder
     email?: SortOrderInput | SortOrder
     password?: SortOrder
@@ -28900,13 +29067,14 @@ export namespace Prisma {
   export type userWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     name?: string
+    subname?: string
     AND?: userWhereInput | userWhereInput[]
     OR?: userWhereInput[]
     NOT?: userWhereInput | userWhereInput[]
     icon?: StringNullableFilter<"user"> | string | null
     email?: StringNullableFilter<"user"> | string | null
     password?: StringFilter<"user"> | string
-    passkey?: IntNullableFilter<"user"> | number | null
+    passkey?: StringNullableFilter<"user"> | string | null
     type?: EnumTypeFilter<"user"> | $Enums.Type
     visible?: BoolFilter<"user"> | boolean
     blurred?: BoolFilter<"user"> | boolean
@@ -28924,11 +29092,12 @@ export namespace Prisma {
     orgMembers?: OrgMemberListRelationFilter
     targets?: PaymentListRelationFilter
     payments?: PaymentListRelationFilter
-  }, "id" | "name">
+  }, "id" | "name" | "subname">
 
   export type userOrderByWithAggregationInput = {
     id?: SortOrder
     name?: SortOrder
+    subname?: SortOrder
     icon?: SortOrderInput | SortOrder
     email?: SortOrderInput | SortOrder
     password?: SortOrder
@@ -28956,10 +29125,11 @@ export namespace Prisma {
     NOT?: userScalarWhereWithAggregatesInput | userScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"user"> | string
     name?: StringWithAggregatesFilter<"user"> | string
+    subname?: StringWithAggregatesFilter<"user"> | string
     icon?: StringNullableWithAggregatesFilter<"user"> | string | null
     email?: StringNullableWithAggregatesFilter<"user"> | string | null
     password?: StringWithAggregatesFilter<"user"> | string
-    passkey?: IntNullableWithAggregatesFilter<"user"> | number | null
+    passkey?: StringNullableWithAggregatesFilter<"user"> | string | null
     type?: EnumTypeWithAggregatesFilter<"user"> | $Enums.Type
     visible?: BoolWithAggregatesFilter<"user"> | boolean
     blurred?: BoolWithAggregatesFilter<"user"> | boolean
@@ -30022,6 +30192,7 @@ export namespace Prisma {
     maxMembers?: number
     editors?: number
     price?: number
+    discount?: number
     maxViewKeys?: number | null
     id?: string
     tag?: $Enums.SubscriptionTags
@@ -30032,6 +30203,7 @@ export namespace Prisma {
     maxMembers?: number
     editors?: number
     price?: number
+    discount?: number
     maxViewKeys?: number | null
     id?: string
     tag?: $Enums.SubscriptionTags
@@ -30042,6 +30214,7 @@ export namespace Prisma {
     maxMembers?: IntFieldUpdateOperationsInput | number
     editors?: IntFieldUpdateOperationsInput | number
     price?: IntFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
     maxViewKeys?: NullableIntFieldUpdateOperationsInput | number | null
     id?: StringFieldUpdateOperationsInput | string
     tag?: EnumSubscriptionTagsFieldUpdateOperationsInput | $Enums.SubscriptionTags
@@ -30052,6 +30225,7 @@ export namespace Prisma {
     maxMembers?: IntFieldUpdateOperationsInput | number
     editors?: IntFieldUpdateOperationsInput | number
     price?: IntFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
     maxViewKeys?: NullableIntFieldUpdateOperationsInput | number | null
     id?: StringFieldUpdateOperationsInput | string
     tag?: EnumSubscriptionTagsFieldUpdateOperationsInput | $Enums.SubscriptionTags
@@ -30062,6 +30236,7 @@ export namespace Prisma {
     maxMembers?: number
     editors?: number
     price?: number
+    discount?: number
     maxViewKeys?: number | null
     id?: string
     tag?: $Enums.SubscriptionTags
@@ -30071,6 +30246,7 @@ export namespace Prisma {
     maxMembers?: IntFieldUpdateOperationsInput | number
     editors?: IntFieldUpdateOperationsInput | number
     price?: IntFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
     maxViewKeys?: NullableIntFieldUpdateOperationsInput | number | null
     id?: StringFieldUpdateOperationsInput | string
     tag?: EnumSubscriptionTagsFieldUpdateOperationsInput | $Enums.SubscriptionTags
@@ -30080,6 +30256,7 @@ export namespace Prisma {
     maxMembers?: IntFieldUpdateOperationsInput | number
     editors?: IntFieldUpdateOperationsInput | number
     price?: IntFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
     maxViewKeys?: NullableIntFieldUpdateOperationsInput | number | null
     id?: StringFieldUpdateOperationsInput | string
     tag?: EnumSubscriptionTagsFieldUpdateOperationsInput | $Enums.SubscriptionTags
@@ -30089,6 +30266,7 @@ export namespace Prisma {
     maxMembers?: number
     editors?: number
     price?: number
+    discount?: number
     maxViewKeys?: number | null
     id?: string
     tag?: $Enums.SubscriptionTags
@@ -30099,6 +30277,7 @@ export namespace Prisma {
     maxMembers?: number
     editors?: number
     price?: number
+    discount?: number
     maxViewKeys?: number | null
     id?: string
     tag?: $Enums.SubscriptionTags
@@ -30109,6 +30288,7 @@ export namespace Prisma {
     maxMembers?: IntFieldUpdateOperationsInput | number
     editors?: IntFieldUpdateOperationsInput | number
     price?: IntFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
     maxViewKeys?: NullableIntFieldUpdateOperationsInput | number | null
     id?: StringFieldUpdateOperationsInput | string
     tag?: EnumSubscriptionTagsFieldUpdateOperationsInput | $Enums.SubscriptionTags
@@ -30119,6 +30299,7 @@ export namespace Prisma {
     maxMembers?: IntFieldUpdateOperationsInput | number
     editors?: IntFieldUpdateOperationsInput | number
     price?: IntFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
     maxViewKeys?: NullableIntFieldUpdateOperationsInput | number | null
     id?: StringFieldUpdateOperationsInput | string
     tag?: EnumSubscriptionTagsFieldUpdateOperationsInput | $Enums.SubscriptionTags
@@ -30129,6 +30310,7 @@ export namespace Prisma {
     maxMembers?: number
     editors?: number
     price?: number
+    discount?: number
     maxViewKeys?: number | null
     id?: string
     tag?: $Enums.SubscriptionTags
@@ -30138,6 +30320,7 @@ export namespace Prisma {
     maxMembers?: IntFieldUpdateOperationsInput | number
     editors?: IntFieldUpdateOperationsInput | number
     price?: IntFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
     maxViewKeys?: NullableIntFieldUpdateOperationsInput | number | null
     id?: StringFieldUpdateOperationsInput | string
     tag?: EnumSubscriptionTagsFieldUpdateOperationsInput | $Enums.SubscriptionTags
@@ -30147,6 +30330,7 @@ export namespace Prisma {
     maxMembers?: IntFieldUpdateOperationsInput | number
     editors?: IntFieldUpdateOperationsInput | number
     price?: IntFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
     maxViewKeys?: NullableIntFieldUpdateOperationsInput | number | null
     id?: StringFieldUpdateOperationsInput | string
     tag?: EnumSubscriptionTagsFieldUpdateOperationsInput | $Enums.SubscriptionTags
@@ -30483,10 +30667,11 @@ export namespace Prisma {
   export type userCreateInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -30508,10 +30693,11 @@ export namespace Prisma {
   export type userUncheckedCreateInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -30533,10 +30719,11 @@ export namespace Prisma {
   export type userUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -30558,10 +30745,11 @@ export namespace Prisma {
   export type userUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -30583,10 +30771,11 @@ export namespace Prisma {
   export type userCreateManyInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -30602,10 +30791,11 @@ export namespace Prisma {
   export type userUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -30620,10 +30810,11 @@ export namespace Prisma {
   export type userUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -31452,6 +31643,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrder
     id?: SortOrder
     tag?: SortOrder
@@ -31461,6 +31653,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrder
   }
 
@@ -31468,6 +31661,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrder
     id?: SortOrder
     tag?: SortOrder
@@ -31477,6 +31671,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrder
     id?: SortOrder
     tag?: SortOrder
@@ -31486,6 +31681,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrder
   }
 
@@ -31529,6 +31725,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrder
     id?: SortOrder
     tag?: SortOrder
@@ -31538,6 +31735,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrder
   }
 
@@ -31545,6 +31743,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrder
     id?: SortOrder
     tag?: SortOrder
@@ -31554,6 +31753,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrder
     id?: SortOrder
     tag?: SortOrder
@@ -31563,6 +31763,7 @@ export namespace Prisma {
     maxMembers?: SortOrder
     editors?: SortOrder
     price?: SortOrder
+    discount?: SortOrder
     maxViewKeys?: SortOrder
   }
 
@@ -31955,6 +32156,7 @@ export namespace Prisma {
   export type userCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    subname?: SortOrder
     icon?: SortOrder
     email?: SortOrder
     password?: SortOrder
@@ -31972,13 +32174,13 @@ export namespace Prisma {
   }
 
   export type userAvgOrderByAggregateInput = {
-    passkey?: SortOrder
     streak?: SortOrder
   }
 
   export type userMaxOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    subname?: SortOrder
     icon?: SortOrder
     email?: SortOrder
     password?: SortOrder
@@ -31998,6 +32200,7 @@ export namespace Prisma {
   export type userMinOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    subname?: SortOrder
     icon?: SortOrder
     email?: SortOrder
     password?: SortOrder
@@ -32015,7 +32218,6 @@ export namespace Prisma {
   }
 
   export type userSumOrderByAggregateInput = {
-    passkey?: SortOrder
     streak?: SortOrder
   }
 
@@ -33754,10 +33956,11 @@ export namespace Prisma {
   export type userCreateWithoutPaymentsInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -33778,10 +33981,11 @@ export namespace Prisma {
   export type userUncheckedCreateWithoutPaymentsInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -33807,10 +34011,11 @@ export namespace Prisma {
   export type userCreateWithoutTargetsInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -33831,10 +34036,11 @@ export namespace Prisma {
   export type userUncheckedCreateWithoutTargetsInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -33936,10 +34142,11 @@ export namespace Prisma {
   export type userUpdateWithoutPaymentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -33960,10 +34167,11 @@ export namespace Prisma {
   export type userUncheckedUpdateWithoutPaymentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -33995,10 +34203,11 @@ export namespace Prisma {
   export type userUpdateWithoutTargetsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -34019,10 +34228,11 @@ export namespace Prisma {
   export type userUncheckedUpdateWithoutTargetsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -34291,10 +34501,11 @@ export namespace Prisma {
   export type userCreateWithoutOrgMembersInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -34315,10 +34526,11 @@ export namespace Prisma {
   export type userUncheckedCreateWithoutOrgMembersInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -34355,10 +34567,11 @@ export namespace Prisma {
   export type userUpdateWithoutOrgMembersInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -34379,10 +34592,11 @@ export namespace Prisma {
   export type userUncheckedUpdateWithoutOrgMembersInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -34853,10 +35067,11 @@ export namespace Prisma {
   export type userCreateWithoutNotificationsInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -34877,10 +35092,11 @@ export namespace Prisma {
   export type userUncheckedCreateWithoutNotificationsInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -34917,10 +35133,11 @@ export namespace Prisma {
   export type userUpdateWithoutNotificationsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -34941,10 +35158,11 @@ export namespace Prisma {
   export type userUncheckedUpdateWithoutNotificationsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -34965,10 +35183,11 @@ export namespace Prisma {
   export type userCreateWithoutActivitiesInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -34989,10 +35208,11 @@ export namespace Prisma {
   export type userUncheckedCreateWithoutActivitiesInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -35088,10 +35308,11 @@ export namespace Prisma {
   export type userUpdateWithoutActivitiesInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -35112,10 +35333,11 @@ export namespace Prisma {
   export type userUncheckedUpdateWithoutActivitiesInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -35201,10 +35423,11 @@ export namespace Prisma {
   export type userCreateWithoutSubscriptionInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -35225,10 +35448,11 @@ export namespace Prisma {
   export type userUncheckedCreateWithoutSubscriptionInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -35278,10 +35502,11 @@ export namespace Prisma {
     NOT?: userScalarWhereInput | userScalarWhereInput[]
     id?: StringFilter<"user"> | string
     name?: StringFilter<"user"> | string
+    subname?: StringFilter<"user"> | string
     icon?: StringNullableFilter<"user"> | string | null
     email?: StringNullableFilter<"user"> | string | null
     password?: StringFilter<"user"> | string
-    passkey?: IntNullableFilter<"user"> | number | null
+    passkey?: StringNullableFilter<"user"> | string | null
     type?: EnumTypeFilter<"user"> | $Enums.Type
     visible?: BoolFilter<"user"> | boolean
     blurred?: BoolFilter<"user"> | boolean
@@ -35785,10 +36010,11 @@ export namespace Prisma {
   export type userCreateWithoutProjectsInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -35809,10 +36035,11 @@ export namespace Prisma {
   export type userUncheckedCreateWithoutProjectsInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -35885,6 +36112,7 @@ export namespace Prisma {
     maxMembers?: number
     editors?: number
     price?: number
+    discount?: number
     maxViewKeys?: number | null
     id?: string
     tag?: $Enums.SubscriptionTags
@@ -35894,6 +36122,7 @@ export namespace Prisma {
     maxMembers?: number
     editors?: number
     price?: number
+    discount?: number
     maxViewKeys?: number | null
     id?: string
     tag?: $Enums.SubscriptionTags
@@ -36070,10 +36299,11 @@ export namespace Prisma {
   export type userUpdateWithoutProjectsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -36094,10 +36324,11 @@ export namespace Prisma {
   export type userUncheckedUpdateWithoutProjectsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -36183,6 +36414,7 @@ export namespace Prisma {
     maxMembers?: IntFieldUpdateOperationsInput | number
     editors?: IntFieldUpdateOperationsInput | number
     price?: IntFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
     maxViewKeys?: NullableIntFieldUpdateOperationsInput | number | null
     id?: StringFieldUpdateOperationsInput | string
     tag?: EnumSubscriptionTagsFieldUpdateOperationsInput | $Enums.SubscriptionTags
@@ -36192,6 +36424,7 @@ export namespace Prisma {
     maxMembers?: IntFieldUpdateOperationsInput | number
     editors?: IntFieldUpdateOperationsInput | number
     price?: IntFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
     maxViewKeys?: NullableIntFieldUpdateOperationsInput | number | null
     id?: StringFieldUpdateOperationsInput | string
     tag?: EnumSubscriptionTagsFieldUpdateOperationsInput | $Enums.SubscriptionTags
@@ -36401,6 +36634,7 @@ export namespace Prisma {
     maxMembers?: number
     editors?: number
     price?: number
+    discount?: number
     maxViewKeys?: number | null
     id?: string
     tag?: $Enums.SubscriptionTags
@@ -36410,6 +36644,7 @@ export namespace Prisma {
     maxMembers?: number
     editors?: number
     price?: number
+    discount?: number
     maxViewKeys?: number | null
     id?: string
     tag?: $Enums.SubscriptionTags
@@ -36634,6 +36869,7 @@ export namespace Prisma {
     maxMembers?: IntFieldUpdateOperationsInput | number
     editors?: IntFieldUpdateOperationsInput | number
     price?: IntFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
     maxViewKeys?: NullableIntFieldUpdateOperationsInput | number | null
     id?: StringFieldUpdateOperationsInput | string
     tag?: EnumSubscriptionTagsFieldUpdateOperationsInput | $Enums.SubscriptionTags
@@ -36643,6 +36879,7 @@ export namespace Prisma {
     maxMembers?: IntFieldUpdateOperationsInput | number
     editors?: IntFieldUpdateOperationsInput | number
     price?: IntFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
     maxViewKeys?: NullableIntFieldUpdateOperationsInput | number | null
     id?: StringFieldUpdateOperationsInput | string
     tag?: EnumSubscriptionTagsFieldUpdateOperationsInput | $Enums.SubscriptionTags
@@ -36847,10 +37084,11 @@ export namespace Prisma {
   export type userCreateManySubscriptionInput = {
     id?: string
     name: string
+    subname: string
     icon?: string | null
     email?: string | null
     password: string
-    passkey?: number | null
+    passkey?: string | null
     type?: $Enums.Type
     visible?: boolean
     blurred?: boolean
@@ -36865,10 +37103,11 @@ export namespace Prisma {
   export type userUpdateWithoutSubscriptionInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -36889,10 +37128,11 @@ export namespace Prisma {
   export type userUncheckedUpdateWithoutSubscriptionInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean
@@ -36913,10 +37153,11 @@ export namespace Prisma {
   export type userUncheckedUpdateManyWithoutSubscriptionInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    subname?: StringFieldUpdateOperationsInput | string
     icon?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
-    passkey?: NullableIntFieldUpdateOperationsInput | number | null
+    passkey?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTypeFieldUpdateOperationsInput | $Enums.Type
     visible?: BoolFieldUpdateOperationsInput | boolean
     blurred?: BoolFieldUpdateOperationsInput | boolean

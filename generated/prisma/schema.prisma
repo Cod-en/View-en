@@ -281,6 +281,7 @@ model OrgSubscriptions {
   maxMembers  Int              @default(2) //maximum number of members
   editors     Int              @default(1) //maximum number of editors
   price       Int              @default(10)
+  discount    Int              @default(0)
   maxViewKeys Int?
   id          String           @id @default(uuid())
   tag         SubscriptionTags @unique @default(BASIC) // subscription name
@@ -291,6 +292,7 @@ model ProjectSubscriptions {
   maxMembers  Int              @default(2) //maximum number of members
   editors     Int              @default(1) //maximum number of editors
   price       Int              @default(10)
+  discount    Int              @default(0)
   maxViewKeys Int?
   id          String           @id @default(uuid())
   tag         SubscriptionTags @unique @default(BASIC) // subscription name
@@ -377,10 +379,11 @@ model Project {
 model user {
   id            String         @id @default(uuid())
   name          String         @unique
+  subname       String         @unique
   icon          String?
   email         String?
   password      String
-  passkey       Int?
+  passkey       String?
   type          Type           @default(REGULAR) // determines if a user is an org or normal user
   visible       Boolean        @default(true) // for others to see user overview
   blurred       Boolean        @default(false) // for account suspension triggered by user or admin
@@ -396,7 +399,7 @@ model user {
 
   inMist Boolean? @default(false) // determines when an org can no longer utilize project due to lack of subscription payments
 
-  tag          SubscriptionTags? @default(NONE)
+  tag          SubscriptionTags?
   subscription OrgSubscriptions? @relation(fields: [tag], references: [tag])
   expiry       DateTime? // subscription end date
   streak       Int?              @default(0) // consistent subscription streak
