@@ -44,7 +44,7 @@ export const POST = async (req: NextRequest) => {
 
     if ( user.provider !== 'CUSTOM' ) return NextResponse.json({ error: 'User is not assigned with a custom account.' }, { status: 400 })
 
-    const isCorrect = await bcrypt.compare( passkey , user.passkey )
+    const isCorrect = await bcrypt.compare( passkey , user.passkey??'' )
 
     if (!isCorrect) return NextResponse.json({ error: 'Incorrect credentials.' }, { status: 400 })
 

@@ -133,7 +133,7 @@ const authHandler = async ( req: NextApiRequest , res: NextApiResponse ) => {
 
             // if ( LowerCase(client.provider) !== account?.provider ) throw new Error(`${cookiename} is a custom user, use normal recovery flow.`)
 
-            const keyCorrect = await bcrypt.compare( cookiepass , client.passkey )
+            const keyCorrect = await bcrypt.compare( cookiepass , client.passkey??'' )
             
             if ( !keyCorrect ) throw new Error("Incorrect passkey!");
 
