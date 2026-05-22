@@ -16142,7 +16142,6 @@ export namespace Prisma {
     read: boolean | null
     type: $Enums.NOTIFICATIONTYPE | null
     class: $Enums.NOTIFICATIONCLASS | null
-    content: string | null
     link: string | null
     userId: string | null
     updatedAt: Date | null
@@ -16154,7 +16153,6 @@ export namespace Prisma {
     read: boolean | null
     type: $Enums.NOTIFICATIONTYPE | null
     class: $Enums.NOTIFICATIONCLASS | null
-    content: string | null
     link: string | null
     userId: string | null
     updatedAt: Date | null
@@ -16180,7 +16178,6 @@ export namespace Prisma {
     read?: true
     type?: true
     class?: true
-    content?: true
     link?: true
     userId?: true
     updatedAt?: true
@@ -16192,7 +16189,6 @@ export namespace Prisma {
     read?: true
     type?: true
     class?: true
-    content?: true
     link?: true
     userId?: true
     updatedAt?: true
@@ -16289,7 +16285,7 @@ export namespace Prisma {
     read: boolean
     type: $Enums.NOTIFICATIONTYPE
     class: $Enums.NOTIFICATIONCLASS
-    content: string
+    content: string[]
     link: string | null
     userId: string
     updatedAt: Date
@@ -16385,7 +16381,7 @@ export namespace Prisma {
       read: boolean
       type: $Enums.NOTIFICATIONTYPE
       class: $Enums.NOTIFICATIONCLASS
-      content: string
+      content: string[]
       link: string | null
       userId: string
       updatedAt: Date
@@ -16818,7 +16814,7 @@ export namespace Prisma {
     readonly read: FieldRef<"Notification", 'Boolean'>
     readonly type: FieldRef<"Notification", 'NOTIFICATIONTYPE'>
     readonly class: FieldRef<"Notification", 'NOTIFICATIONCLASS'>
-    readonly content: FieldRef<"Notification", 'String'>
+    readonly content: FieldRef<"Notification", 'String[]'>
     readonly link: FieldRef<"Notification", 'String'>
     readonly userId: FieldRef<"Notification", 'String'>
     readonly updatedAt: FieldRef<"Notification", 'DateTime'>
@@ -28361,7 +28357,7 @@ export namespace Prisma {
     read?: BoolFilter<"Notification"> | boolean
     type?: EnumNOTIFICATIONTYPEFilter<"Notification"> | $Enums.NOTIFICATIONTYPE
     class?: EnumNOTIFICATIONCLASSFilter<"Notification"> | $Enums.NOTIFICATIONCLASS
-    content?: StringFilter<"Notification"> | string
+    content?: StringNullableListFilter<"Notification">
     link?: StringNullableFilter<"Notification"> | string | null
     userId?: StringFilter<"Notification"> | string
     updatedAt?: DateTimeFilter<"Notification"> | Date | string
@@ -28390,7 +28386,7 @@ export namespace Prisma {
     read?: BoolFilter<"Notification"> | boolean
     type?: EnumNOTIFICATIONTYPEFilter<"Notification"> | $Enums.NOTIFICATIONTYPE
     class?: EnumNOTIFICATIONCLASSFilter<"Notification"> | $Enums.NOTIFICATIONCLASS
-    content?: StringFilter<"Notification"> | string
+    content?: StringNullableListFilter<"Notification">
     link?: StringNullableFilter<"Notification"> | string | null
     userId?: StringFilter<"Notification"> | string
     updatedAt?: DateTimeFilter<"Notification"> | Date | string
@@ -28421,7 +28417,7 @@ export namespace Prisma {
     read?: BoolWithAggregatesFilter<"Notification"> | boolean
     type?: EnumNOTIFICATIONTYPEWithAggregatesFilter<"Notification"> | $Enums.NOTIFICATIONTYPE
     class?: EnumNOTIFICATIONCLASSWithAggregatesFilter<"Notification"> | $Enums.NOTIFICATIONCLASS
-    content?: StringWithAggregatesFilter<"Notification"> | string
+    content?: StringNullableListFilter<"Notification">
     link?: StringNullableWithAggregatesFilter<"Notification"> | string | null
     userId?: StringWithAggregatesFilter<"Notification"> | string
     updatedAt?: DateTimeWithAggregatesFilter<"Notification"> | Date | string
@@ -29944,7 +29940,7 @@ export namespace Prisma {
     read?: boolean
     type: $Enums.NOTIFICATIONTYPE
     class: $Enums.NOTIFICATIONCLASS
-    content: string
+    content?: NotificationCreatecontentInput | string[]
     link?: string | null
     updatedAt?: Date | string
     createdAt?: Date | string
@@ -29956,7 +29952,7 @@ export namespace Prisma {
     read?: boolean
     type: $Enums.NOTIFICATIONTYPE
     class: $Enums.NOTIFICATIONCLASS
-    content: string
+    content?: NotificationCreatecontentInput | string[]
     link?: string | null
     userId: string
     updatedAt?: Date | string
@@ -29968,7 +29964,7 @@ export namespace Prisma {
     read?: BoolFieldUpdateOperationsInput | boolean
     type?: EnumNOTIFICATIONTYPEFieldUpdateOperationsInput | $Enums.NOTIFICATIONTYPE
     class?: EnumNOTIFICATIONCLASSFieldUpdateOperationsInput | $Enums.NOTIFICATIONCLASS
-    content?: StringFieldUpdateOperationsInput | string
+    content?: NotificationUpdatecontentInput | string[]
     link?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -29980,7 +29976,7 @@ export namespace Prisma {
     read?: BoolFieldUpdateOperationsInput | boolean
     type?: EnumNOTIFICATIONTYPEFieldUpdateOperationsInput | $Enums.NOTIFICATIONTYPE
     class?: EnumNOTIFICATIONCLASSFieldUpdateOperationsInput | $Enums.NOTIFICATIONCLASS
-    content?: StringFieldUpdateOperationsInput | string
+    content?: NotificationUpdatecontentInput | string[]
     link?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -29992,7 +29988,7 @@ export namespace Prisma {
     read?: boolean
     type: $Enums.NOTIFICATIONTYPE
     class: $Enums.NOTIFICATIONCLASS
-    content: string
+    content?: NotificationCreatecontentInput | string[]
     link?: string | null
     userId: string
     updatedAt?: Date | string
@@ -30004,7 +30000,7 @@ export namespace Prisma {
     read?: BoolFieldUpdateOperationsInput | boolean
     type?: EnumNOTIFICATIONTYPEFieldUpdateOperationsInput | $Enums.NOTIFICATIONTYPE
     class?: EnumNOTIFICATIONCLASSFieldUpdateOperationsInput | $Enums.NOTIFICATIONCLASS
-    content?: StringFieldUpdateOperationsInput | string
+    content?: NotificationUpdatecontentInput | string[]
     link?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -30015,7 +30011,7 @@ export namespace Prisma {
     read?: BoolFieldUpdateOperationsInput | boolean
     type?: EnumNOTIFICATIONTYPEFieldUpdateOperationsInput | $Enums.NOTIFICATIONTYPE
     class?: EnumNOTIFICATIONCLASSFieldUpdateOperationsInput | $Enums.NOTIFICATIONCLASS
-    content?: StringFieldUpdateOperationsInput | string
+    content?: NotificationUpdatecontentInput | string[]
     link?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -31484,7 +31480,6 @@ export namespace Prisma {
     read?: SortOrder
     type?: SortOrder
     class?: SortOrder
-    content?: SortOrder
     link?: SortOrder
     userId?: SortOrder
     updatedAt?: SortOrder
@@ -31496,7 +31491,6 @@ export namespace Prisma {
     read?: SortOrder
     type?: SortOrder
     class?: SortOrder
-    content?: SortOrder
     link?: SortOrder
     userId?: SortOrder
     updatedAt?: SortOrder
@@ -32574,6 +32568,10 @@ export namespace Prisma {
     set?: $Enums.CONTACT
   }
 
+  export type NotificationCreatecontentInput = {
+    set: string[]
+  }
+
   export type userCreateNestedOneWithoutNotificationsInput = {
     create?: XOR<userCreateWithoutNotificationsInput, userUncheckedCreateWithoutNotificationsInput>
     connectOrCreate?: userCreateOrConnectWithoutNotificationsInput
@@ -32590,6 +32588,11 @@ export namespace Prisma {
 
   export type EnumNOTIFICATIONCLASSFieldUpdateOperationsInput = {
     set?: $Enums.NOTIFICATIONCLASS
+  }
+
+  export type NotificationUpdatecontentInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type userUpdateOneRequiredWithoutNotificationsNestedInput = {
@@ -36603,7 +36606,7 @@ export namespace Prisma {
     read?: boolean
     type: $Enums.NOTIFICATIONTYPE
     class: $Enums.NOTIFICATIONCLASS
-    content: string
+    content?: NotificationCreatecontentInput | string[]
     link?: string | null
     updatedAt?: Date | string
     createdAt?: Date | string
@@ -36614,7 +36617,7 @@ export namespace Prisma {
     read?: boolean
     type: $Enums.NOTIFICATIONTYPE
     class: $Enums.NOTIFICATIONCLASS
-    content: string
+    content?: NotificationCreatecontentInput | string[]
     link?: string | null
     updatedAt?: Date | string
     createdAt?: Date | string
@@ -36847,7 +36850,7 @@ export namespace Prisma {
     read?: BoolFilter<"Notification"> | boolean
     type?: EnumNOTIFICATIONTYPEFilter<"Notification"> | $Enums.NOTIFICATIONTYPE
     class?: EnumNOTIFICATIONCLASSFilter<"Notification"> | $Enums.NOTIFICATIONCLASS
-    content?: StringFilter<"Notification"> | string
+    content?: StringNullableListFilter<"Notification">
     link?: StringNullableFilter<"Notification"> | string | null
     userId?: StringFilter<"Notification"> | string
     updatedAt?: DateTimeFilter<"Notification"> | Date | string
@@ -37584,7 +37587,7 @@ export namespace Prisma {
     read?: boolean
     type: $Enums.NOTIFICATIONTYPE
     class: $Enums.NOTIFICATIONCLASS
-    content: string
+    content?: NotificationCreatecontentInput | string[]
     link?: string | null
     updatedAt?: Date | string
     createdAt?: Date | string
@@ -37680,7 +37683,7 @@ export namespace Prisma {
     read?: BoolFieldUpdateOperationsInput | boolean
     type?: EnumNOTIFICATIONTYPEFieldUpdateOperationsInput | $Enums.NOTIFICATIONTYPE
     class?: EnumNOTIFICATIONCLASSFieldUpdateOperationsInput | $Enums.NOTIFICATIONCLASS
-    content?: StringFieldUpdateOperationsInput | string
+    content?: NotificationUpdatecontentInput | string[]
     link?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -37691,7 +37694,7 @@ export namespace Prisma {
     read?: BoolFieldUpdateOperationsInput | boolean
     type?: EnumNOTIFICATIONTYPEFieldUpdateOperationsInput | $Enums.NOTIFICATIONTYPE
     class?: EnumNOTIFICATIONCLASSFieldUpdateOperationsInput | $Enums.NOTIFICATIONCLASS
-    content?: StringFieldUpdateOperationsInput | string
+    content?: NotificationUpdatecontentInput | string[]
     link?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -37702,7 +37705,7 @@ export namespace Prisma {
     read?: BoolFieldUpdateOperationsInput | boolean
     type?: EnumNOTIFICATIONTYPEFieldUpdateOperationsInput | $Enums.NOTIFICATIONTYPE
     class?: EnumNOTIFICATIONCLASSFieldUpdateOperationsInput | $Enums.NOTIFICATIONCLASS
-    content?: StringFieldUpdateOperationsInput | string
+    content?: NotificationUpdatecontentInput | string[]
     link?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
