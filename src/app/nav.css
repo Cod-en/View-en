@@ -1,0 +1,238 @@
+nav {
+  z-index: 2;
+  min-width: 50px;
+  transition: 0.5s;
+}
+nav.inView,
+.inView .navs-holder {
+  width: 25%;
+  min-width: 325px;
+  max-width: 475px;
+}
+.navs-holder {
+  left: 0;
+  bottom: 0;
+  top: 50px;
+  width: 50px;
+  max-width: 0;
+  display: flex;
+  min-width: 50px;
+  position: fixed;
+  transition: 0.3s;
+  background-color: rgb(from var(--background) r g b / 0.3 );
+}
+.nav,
+#main-nav menu {
+  gap: 10px;
+  display: flex;
+  flex-direction: column;
+}
+.nav svg {
+  width: 18px;
+  height: 18px;
+}
+.nav a,
+.nav button {
+  gap: 15px;
+  width: 100%;
+  height: 30px;
+  display: flex;
+  padding: 3px 10px;
+  align-items: center;
+  white-space: nowrap;
+}
+.nav a:hover {
+  color: var(--primary);
+}
+#main-nav {
+  width: 50px;
+  min-width: 0;
+  transition: inherit;
+  align-items: center;
+  padding-block: 30px;
+}
+#main-nav menu:first-child {
+  display: none;
+}
+#main-nav .alt .span {
+  left: 55px;
+  z-index: 1;
+  opacity: 0;
+  transition: 0.3s;
+  padding: 5px 15px;
+  position: absolute;
+  border-radius: 15px;
+  pointer-events: none;
+  background-color: var(--light);
+  box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.28), 0px 5px 8px rgba(19, 5, 5, 0.15);
+}
+#main-nav section {
+  gap: 10px;
+  left: 55px;
+  z-index: 2;
+  opacity: 0;
+  display: flex;
+  transition: 0.3s;
+  position: absolute;
+  pointer-events: none;
+  flex-direction: column;
+}
+#main-nav section div {
+  padding: 7px 0;
+  transition: 0.3s;
+  border-radius: 15px;
+  background-color: var(--light);
+  box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.28), 0px 5px 8px rgba(19, 5, 5, 0.15);
+}
+#main-nav section span,
+#main-nav section .alt .span {
+  inset: 0;
+  padding: 0;
+  box-shadow: none;
+  position: relative;
+  opacity: 1 !important;
+}
+#main-nav section a,
+#main-nav section button {
+  padding: 5px 20px;
+}
+#main-nav .alt:hover .span {
+  opacity: 1;
+}
+#main-nav .active .alt .span {
+  opacity: 0;
+}
+#main-nav .active section {
+  opacity: 1;
+  pointer-events: all;
+}
+#smart-nav {
+  flex: 0;
+  gap: 12px;
+  width: 100%;
+  padding: 25px 0;
+  transition: 0.5s;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-inline: 2px solid;
+  border-right-color: transparent;
+  border-left-color: var(--taint);
+}
+#smart-nav h2 {
+  gap: 15px;
+  width: 100%;
+  display: flex;
+  font-size: 1.2em;
+  font-weight: 700;
+  overflow: hidden;
+  align-items: center;
+  white-space: nowrap;
+  min-height: fit-content;
+  text-overflow: ellipsis;
+}
+#smart-nav h2 svg {
+  width: 24px;
+  height: 24px;
+}
+.inView #smart-nav {
+  flex: 1;
+  padding: 25px 10px;
+  border-right-color: var(--taint);
+}
+#smart-nav .back,
+#smart-nav .category-tag {
+  gap: 15px;
+  display: flex;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 3px 10px;
+  align-items: center;
+  border-radius: 15px;
+  white-space: nowrap;
+  background-color: rgba(0, 0, 0, 0.15);
+}
+#smart-nav .category-tag {
+  width: fit-content;
+  color: var(--light);
+  background-color: var(--primary);
+  box-shadow: 0px 5px 8px rgba(0, 0, 0, 0.28);
+}
+#smart-nav .support {
+  gap: 10px;
+  display: flex;
+  padding: 3px 5px;
+  border-radius: 15px;
+  color: var(--light);
+  background-color: var(--primary);
+  box-shadow: 0px 5px 8px rgba(0, 0, 0, 0.28);
+}
+#smart-nav .support span {
+  flex: 1;
+  padding: 3px;
+  display: flex;
+  cursor: pointer;
+  transition: 0.3s;
+  align-items: center;
+  border-radius: 15px;
+  justify-content: center;
+}
+#smart-nav .support span.inValue {
+  color: var(--purple);
+  background-color: var(--light);
+  box-shadow: 0px 5px 8px rgba(0, 0, 0, 0.28);
+}
+@media screen and ( max-width: 900px ) {
+  nav.inView {
+    width: 50px;
+    min-width: 50px;
+    max-width: 50px;
+    background-color: var(--background);
+  }
+  .inView .navs-holder {
+    background-color: var(--background);
+    box-shadow: 12px 0px 15px rgb(0, 0 ,0 , 0.15 ), 10px 0px 20px rgb(0, 0 ,0 , 0.025 )
+  }
+}
+@media screen and ( max-width: 500px ) {
+  nav,
+  nav.inView {
+    min-width: 0;
+  }
+  #main-nav,
+  .navs-holder {
+    width: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+  nav.active,
+  nav.active .navs-holder {
+    min-width: 50px;
+  }
+  nav.active #main-nav {
+    min-width: 48px;
+  }
+  nav.active #main-nav,
+  nav.active .navs-holder {
+    width: 50px;
+  }
+  nav.inView .navs-holder {
+    min-width: 325px;
+  }
+  #main-nav menu:first-child {
+    display: flex;
+  }
+}
+@media screen and ( max-width: 400px ) {
+  nav.active, nav.inView {
+    width: 0;
+    min-width: 0;
+    max-width: 0;
+  }
+  .navs-holder {
+    background-color: rgb(from var(--background) r g b / .75);
+  }
+  nav.inView .navs-holder {
+    width: 80%;
+    min-width: 275px;
+  }
+}

@@ -1,0 +1,658 @@
+@import "tailwindcss";
+
+*{
+  position: relative;
+}
+
+body {
+  --black: rgb(20, 20, 20);
+  --burn: rgb(187, 106, 94);
+  --green: rgb(61, 173, 43);
+  --error: rgb(187, 99, 94);
+  --pick: rgb(157, 112, 199);
+  --taint: rgb(74, 144, 226);
+  --light: rgb(236, 232, 255);
+  --purple: rgb(108, 43, 217);
+  --bright: rgb(245, 166, 35);
+  --primary: rgb(114, 93, 217);
+  --secondary: rgb(78, 29, 126);
+  --loadingBar: rgb(154, 86, 223);
+  --background: rgb(251, 247, 255);
+  --foreground: rgb(196, 117, 203);
+  --light-bright:rgb(217, 201, 175);
+  --color: rgb(18, 10, 49);
+  color: rgb(18, 10, 49);
+}
+
+body.dark {
+  --pick: rgb(88, 50, 123);
+  --burn: rgb(141, 61, 49);
+  --error: rgb(192, 75, 75);
+  --green: rgb(52, 168, 83);
+  --taint: rgb(74, 144, 226);
+  --bright: rgb(245, 166, 35);
+  --primary: rgb(97, 83, 169);
+  --light: rgb(206, 200, 232);
+  --purple: rgb(177, 140, 241);
+  --secondary: rgb(86, 60, 112);
+  --background: rgb(36, 32, 54);
+  --foreground: rgb(133, 179, 205);
+  --loadingBar: rgb(221, 187, 255);
+  --color: rgb(251, 247, 255);
+  color: rgb(251, 247, 255);
+}
+
+body.docs {
+  --burn: rgb(162, 85, 73);
+  --green: rgb(92, 135, 32);
+  --pick: rgb(88, 174, 176);
+  --taint: rgb(161, 102, 216);
+  --error: rgb(218, 122, 117);
+  --light: rgb(231, 226, 253);
+  --purple: rgb(73, 108, 197);
+  --bright: rgb(255, 183, 68);
+  --primary: rgb(93, 145, 217);
+  --secondary: rgb(39, 29, 126);
+  --loadingBar: rgb(86, 136, 223);
+  --foreground: rgb(180, 96, 188);
+  --background: rgb(236, 248, 255);
+  color: rgb(37, 16, 122);
+}
+
+body.docs.dark {
+  --pick: rgb(50, 94, 123);
+  --burn: rgb(96, 40, 31);
+  --error: rgb(183, 55, 55);
+  --green: rgb(35, 125, 38);
+  --taint: rgb(74, 144, 226);
+  --purple: rgb(75, 46, 207);
+  --bright: rgb(245, 166, 35);
+  --primary: rgb(19, 96, 191);
+  --light: rgb(168, 197, 232);
+  --background: rgb(25, 14, 70);
+  --secondary: rgb(84, 86, 171);
+  --foreground: rgb(133, 179, 205);
+  --loadingBar: rgb(187, 241, 255);
+  color: rgb(223, 248, 255);
+}
+
+body {
+  display: flex;
+  font-size: 14px;
+  transition: 0.3s;
+  font-family: "Outfit";
+  background-color: var(--background);
+}
+
+body::selection{
+  color: var(--light);
+  background-color:  var(--pick);
+}
+
+.root {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  padding-top: 50px;
+  min-height: 100vh;
+  justify-content: center;
+}
+main {
+  flex: 1;
+  gap: 20px;
+  width: 100%;
+  display: flex;
+  min-height: 100vh;
+  max-width: 1300px;
+  padding: 35px 15px;
+  align-items: center;
+  transition: 0.3s width;
+  flex-direction: column;
+  container-type: inline-size;
+}
+::placeholder{
+  opacity: 0.6;
+  color: inherit;
+}
+a{
+  color: inherit;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  text-decoration: none;
+}
+svg{
+  width: 18px;
+  height: 18px;
+  aspect-ratio: 1;
+  fill: currentColor;
+  pointer-events: none;
+  display: inline-block;
+  transition: 0.3s width, 0.3s height;
+}
+video{
+  flex: 1;
+  opacity: 1;
+  width: 100%;
+  height: 100%;
+}
+menu, span{
+  transition: 0.5s;
+}
+.hover{
+  transition: 1s;
+  pointer-events: all;
+}
+img{
+  pointer-events: none;
+}
+button{
+  color: inherit;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  font-size: inherit;
+  height: fit-content;
+}
+button:disabled{
+  filter: grayscale(0.2);
+  opacity: 0.9 !important;
+  cursor: default !important;
+  pointer-events: none !important;
+}
+input,
+textArea{
+  min-width: 0;
+  outline: none;
+  font-size: inherit;
+  border-radius: inherit;
+}
+
+.big{padding: 3px}
+.isBig{padding: 2px}
+.BIG{padding: 1.5px}
+.rotate-270{rotate: 270deg}
+
+.stale path {
+  stroke: inherit;
+}
+.loading-circle{
+  animation: loader-circle 0.8s linear infinite forwards;
+}
+.overflow {
+  &::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+    margin-block: 50px 10px;
+  }
+  &::-webkit-scrollbar-track {
+    margin-block: 25px;
+    border-radius: 3px;
+    background-color: rgba(0, 0, 0, 0.15);
+  }
+  &::-webkit-scrollbar-thumb {
+    cursor: pointer;
+    border-radius: 3px;
+    background-color: var(--primary); 
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--secondary); 
+  }
+}
+#nprogress .bar {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  height: 5px;
+  z-index: 1031;
+  position: fixed;
+  background: var(--loadingBar);
+}
+/* Fancy blur effect */
+#nprogress .peg {
+  opacity: 1;
+  right: 0px;
+  width: 100px;
+  height: 100%;
+  display: block;
+  position: absolute;
+  box-shadow: 0 0 10px var(--loadingBar), 0 0 5px var(--loadingBar);
+  
+  -webkit-transform: rotate(3deg) translate(0px, -4px);
+  -ms-transform: rotate(3deg) translate(0px, -4px);
+  transform: rotate(3deg) translate(0px, -4px);
+}
+
+@keyframes loader-circle {
+  0%{transform: rotate( 0deg )}
+  100%{transform: rotate( 360deg )}
+}
+.logo-holder {
+  gap: 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  white-space: nowrap;
+  align-items: center;
+}
+.logo-holder span {
+  gap: 3px;
+  width: 120px;
+  transition: 0.5s;
+  overflow: hidden;
+  font-size: 1.5em;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--purple);
+}
+.logo-holder strong {
+  color: transparent;
+  font-weight: inherit;
+  background-clip: text;
+  background-image: linear-gradient( to right, var(--taint), rgb(from var(--taint) r g b / 0.5 ) );
+}
+.logo {
+  min-width: 42.5px;
+  min-height: 42.5px;
+}
+.logo g {
+  fill: none;
+  opacity: 0.8;
+  display: inline-block;
+  transform-origin: bottom;
+  animation-fill-mode: forwards;
+  animation-timing-function: linear;
+}
+.logo .first {
+  transform: skew( -20deg );
+}
+.logo .third {
+  transform: skew( 20deg );
+}
+@keyframes first {
+  0%{ transform: skew( 0 ) }
+  100%{ transform: skew( 20deg ) }
+}
+@keyframes third {
+  0%{ transform: skew( 0 ) }
+  100%{ transform: skew( -20deg ) }
+}
+@keyframes firstloop {
+  0%{ transform: skew( 0 ) }
+  25%{ transform: skew( 20deg ) }
+  50%{ transform: skew( 0 ) }
+  75%{ transform: skew( -20deg ) }
+  100%{ transform: skew( 0 ) }
+}
+@keyframes thirdloop {
+  0%{ transform: skew( 0 ) }
+  25%{ transform: skew( -20deg ) }
+  50%{ transform: skew( 0 ) }
+  75%{ transform: skew( 20deg ) }
+  100%{ transform: skew( 0 ) }
+}
+@keyframes firstleaf {
+  0%{
+    left: -21vh;
+    bottom: 13vh;
+    transform: skew( 10deg , -20deg);
+  }
+  20%{
+    left: -21vh;
+    bottom: 13vh;
+    transform: skew( 10deg , -20deg);
+  }
+  100%{
+    left: -10vh;
+    bottom: 3vh;
+    transform: skew( 10deg , -20deg)
+  }
+  from {
+    rotate: -5deg;
+  } to {
+    rotate: 0deg;
+  }
+}
+@keyframes lastleaf {
+  0%{
+    left: -21vh;
+    bottom: 13vh;
+    transform: skew( 10deg , -20deg);
+  }
+  20%{
+    left: -21vh;
+    bottom: 13vh;
+    transform: skew( 10deg , -20deg);
+  }
+  100%{
+    left: 5vh;
+    bottom: -15vh;
+    transform: skew( 10deg , -20deg)
+  }
+  from {
+    rotate: 5deg;
+  } to {
+    rotate: 35deg;
+  }
+}
+
+header {
+  top: 0;
+  gap: 20px;
+  z-index: 4;
+  width: 100%;
+  height: 50px;
+  display: flex;
+  padding: 15px;
+  position: fixed;
+  inset-inline: 0;
+  transition: 0.3s;
+  max-width: 1300px;
+  padding-bottom: 0px;
+  margin-inline: auto;
+  justify-content: space-between;
+  background-color: var(--background);
+  box-shadow: 0 12px 15px 3px var(--background);
+}
+header * {
+  gap: 7px;
+  display: flex;
+  align-items: center;
+}
+header a:hover,
+header .themes :hover {
+  color: var(--primary);
+}
+header section#guest-nav .a:hover,
+header section#guest-nav button:hover {
+  color: var(--taint);
+}
+header section#user-nav,
+header section#guest-nav,
+header section#notification-nav,
+header section#guest-nav menu div {
+  top: 40px;
+  opacity: 0;
+  right: 20px;
+  min-width: 150px;
+  transition: 0.5s;
+  padding: 10px 13px;
+  align-items: start;
+  position: absolute;
+  border-radius: 15px;
+  pointer-events: none;
+  flex-direction: column;
+  background-color: var(--light);
+  box-shadow: rgba(0, 0, 0, 0.15) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -2px;
+}
+header section#user-nav.active,
+header section#guest-nav.active,
+header section#notification-nav.active,
+header section#guest-nav .active div {
+  top: 50px;
+  opacity: 1;
+  pointer-events: all;
+}
+header section#guest-nav {
+  right: 60px;
+  width: fit-content;
+  background-image: linear-gradient( to right, rgb(0, 0, 0, 0.1), transparent )
+}
+header section#notification-nav {
+  right: 45px;
+  width: 255px;
+  max-height: 60vh;
+  min-height: 150px;
+}
+header section#guest-nav menu,
+header section#guest-nav button {
+  width: 100%;
+  column-gap: 15px;
+  background-color: transparent;
+}
+header section#guest-nav .head-link {
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  border-radius: 12px;
+  transition: 0.3s all, 0s color;
+  background-color: currentColor;
+  border-bottom-left-radius: 5px;
+}
+header section#guest-nav menu div {
+  top: 30px;
+  right: 110%;
+  width: 200px;
+  font-size: 15px;
+  color: var(--secondary);
+  border-top-right-radius: 3px;
+  background-color: var(--loadingBar);
+}
+header section#guest-nav .active div {
+  top: 20px;
+}
+header section#guest-nav .active div a:hover {
+  color: var(--background)
+}
+header section#guest-nav .active div a {
+  gap: 15px;
+  width: 100%;
+}
+header section#guest-nav .hidden {
+  width: 100%;
+  display: none;
+  margin-top: auto;
+  padding-block: 20px;
+  justify-content: space-between;
+}
+header section#guest-nav .hidden a {
+  width: 110px;
+  overflow: hidden;
+  border: solid 2px;
+  color: var(--light);
+  white-space: nowrap;
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+header section#guest-nav .hidden a svg {
+  min-width: 20px;
+}
+header section#guest-nav .hidden a:last-of-type {
+  color: var(--primary);
+  background-color: transparent;
+}
+header section#guest-nav .hidden a:hover:last-of-type {
+  color: var(--light);
+}
+header section#guest-nav .hidden a:hover {
+  border-color: var(--secondary);
+  background-color: var(--secondary);
+  box-shadow: rgba(0, 0, 0, 0.5) 0px 5px 15px -3px, rgba(0, 0, 0, 0.01) 0px 4px 6px -2px;
+}
+header .plans {
+  padding: 4px 12px;
+  color: var(--taint);
+  border-radius: 12px;
+  background-color: var(--light);
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 5px 10px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;
+}
+header button.actions {
+  width: 45px;
+  height: 30px;
+  border-radius: 14px;
+  justify-content: center;
+  border-bottom-left-radius: 10px;
+}
+header button.noti {
+  padding: 6px;
+  border: 2px solid;
+  width: fit-content;
+  height: fit-content;
+  border-radius: 100%;
+  color: var(--primary);
+  background-color: var(--light);
+}
+header button:hover{
+  background-color: rgba(0, 0, 0, 0.08)
+}
+header button.actions:last-child {
+  color: var(--light);
+  background-color: var(--pick);
+  border-bottom-left-radius: 12px;
+}
+header .themes button {
+  padding: 4px;
+  border-radius: 20px;
+  border: 2px solid rgb(198, 193, 225);
+  box-shadow: inset rgba(0, 0, 0, 0.15) 0 0 15px -3px, inset rgba(0, 0, 0, 0.1) 0 0 6px -2px;
+}
+header .themes button.sign-out {
+  color: var(--burn);
+  border-color: var(--burn);
+}
+header .themes button.activated {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+footer {
+  top: 20px;
+  width: 100%;
+  display: flex;
+  gap: 20px 30px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  max-width: 1300px;
+  padding: 10px 15px;
+  justify-content: space-between;
+}
+footer section {
+  flex: 1;
+  gap: 30px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 300px;
+}
+footer section div {
+  flex: 1;
+  gap: 10px;
+  display: flex;
+  max-width: 200px;
+  padding-right: 15px;
+  flex-direction: column;
+}
+footer section div a {
+  gap: 10px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+footer div a:hover {
+  color: var(--secondary);
+}
+footer section div a:hover {
+  color: var(--primary);
+}
+footer .owner {
+  transition: 0s;
+  font-weight: 600;
+  font-family: "Poppins";
+}
+footer .owner span {
+  color: transparent;
+  background-clip: text;
+  background-image: linear-gradient(to right,rgb(230, 199, 113), var(--bright), var(--burn));
+}
+footer .owner::before {
+  content: '';
+  padding: 1px;
+  height: 15px;
+  margin: auto 10px;
+  display: inline-block;
+  border-radius: 10px 10px 0 0;
+  background-color: var(--purple);
+}
+/* base-leaf style for logged in users */
+nav.inView + main .footer-bottom-base-leaf{
+  left: -25%;
+}
+@media screen and ( max-width: 650px ) {
+  .logo-holder span {
+    width: 0;
+  }
+  header .logo-holder {
+    gap: 0;
+  }
+  footer .logo-holder span {
+    width: 120px;
+  }
+  header section#guest-nav .hidden {
+    display: flex;
+  }
+  header section#guest-nav {
+    top: 0;
+    right: 0;
+    width: 0;
+    gap: 12px;
+    z-index: 3;
+    height: 100%;
+    position: fixed;
+    border-radius: 0;
+    overflow-y: auto;
+    padding-top: 25px;
+    border-top-left-radius: 20px;
+    box-shadow: -12px 0px 15px rgb(0, 0 ,0 , 0.1 ), -10px 0px 20px rgb(0, 0 ,0 , 0.01 )
+  }
+  header section#guest-nav.active {
+    top: 0;
+    width: 300px;
+  }
+  header section#guest-nav menu {
+    gap: 0;
+    flex-direction: column;
+  }
+  header section#guest-nav menu div {
+    inset: 0;
+    height: 0;
+    width: 100%;
+    padding-block: 0;
+    border-radius: 0;
+    box-shadow: none;
+    position: relative;
+    padding-left: 35px;
+    white-space: nowrap;
+    color: var(--secondary);
+    background-color: transparent;
+    border-top: solid 2px rgb(174, 168, 213);
+  }
+  header section#guest-nav menu.active div {
+    top: 0;
+    height: 154px;
+    margin-top: 10px;
+    padding-block: 10px 0;
+  }
+  @media screen and ( max-width: 500px ) {
+    main, header, footer {
+      padding-inline: 10px;
+    }
+    footer section {
+      min-width: 100%;
+    }
+    header section#guest-nav.active {
+      width: 70%;
+    }
+  }
+  @media screen and ( max-width: 350px ) {
+    header section#guest-nav.active {
+      width: 90%;
+    }
+    header section#guest-nav .hidden a {
+      width: 45px;
+    }
+    header section#guest-nav .hidden a svg {
+      left: -2px;
+    }
+  }
+}

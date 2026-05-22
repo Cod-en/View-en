@@ -1,0 +1,410 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CodeType {
+  FILE
+  FOLDER
+}
+
+enum MIRROR {
+  ALL
+  NONE
+  USERS
+}
+
+enum STATUS {
+  FAILED
+  SUCCESS
+  PENDING
+}
+
+enum Type {
+  ORG
+  OWNER
+  REGULAR
+}
+
+enum SandboxStatus {
+  QUEUED
+  ACTIVE
+  FAILED
+  COMPLETED
+}
+
+enum Role {
+  BASIC
+  OWNER
+  EDITOR
+  CONTRIBUTOR
+}
+
+enum CONTENT {
+  IMG
+  TEXT
+  VIDEO
+  AUDIO
+}
+
+enum CONTACT {
+  REPORT
+  MESSAGE
+  ENQUIRY
+  FEEDBACK
+}
+
+enum Provider {
+  GOOGLE
+  CUSTOM
+  GITHUB
+  DISCORD
+}
+
+enum SubscriptionTags {
+  PRO
+  MAX
+  NONE
+  BASIC
+  STANDARD
+  DEVELOPMENT
+}
+
+enum CodeLanguage {
+  JS
+  TS
+  PY
+  CPP
+  CSS
+  JAVA
+  HTML
+  JSON
+  OTHER
+  MARKDOWN
+}
+
+enum NOTIFICATIONTYPE {
+  LOGIN
+  PROFILE
+  CONTACT
+}
+
+enum NOTIFICATIONCLASS {
+  BLOCK
+  SIGNUP
+  UPDATE
+  REQUEST
+  RECOVERY
+  RESPONSE
+}
+
+model Payment {
+  id        String   @id @default(cuid())
+  amount    Int
+  currency  String
+  status    STATUS
+  userId    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  projectId String?
+  payerId   String
+  project   Project? @relation(fields: [projectId], references: [id]) // when payment is ade directly for a project
+  payer     user     @relation(name: "payer", fields: [payerId], references: [id]) // the user who does the payments
+  user      user?    @relation(name: "target", fields: [userId], references: [id], onDelete: Cascade) // when payment is made for a user ( org )
+}
+
+model Logs {
+  id        String   @id @default(uuid())
+  content   String
+  projectId String
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  project   Project  @relation(fields: [projectId], references: [id])
+}
+
+model FAQ {
+  id        String   @id @default(uuid())
+  answer    String?
+  category  String[]
+  question  String   @unique
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
+
+model ViewKey {
+  id        String   @id @default(uuid())
+  key       String
+  projectId String   @unique
+  createdAt DateTime @default(now())
+  target    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([key, projectId])
+}
+
+model orgMember {
+  role     Role
+  name     String
+  orgId    String
+  userId   String
+  joinedAt DateTime @default(now())
+  org      user     @relation(fields: [userId], references: [id])
+
+  @@id([userId, orgId])
+}
+
+model projectMember {
+  role      Role
+  name      String
+  projectId String
+  userId    String
+  joinedAt  DateTime @default(now())
+  project   Project  @relation(fields: [projectId], references: [id])
+
+  @@id([userId, projectId])
+}
+
+model chatMember {
+  role     Role
+  name     String
+  chatId   String
+  userId   String
+  message  Message[]
+  joinedAt DateTime  @default(now())
+  chat     Chats     @relation(fields: [chatId], references: [id])
+
+  @@id([userId, chatId])
+}
+
+model Docs {
+  id        String   @id @default(uuid())
+  slug      String
+  title     String
+  content   String
+  category  String[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Help {
+  id        String   @id @default(uuid())
+  slug      String
+  title     String
+  content   String
+  category  String[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Chats {
+  id        String       @id @default(uuid())
+  name      String
+  ownerId   String
+  targetId  String       @unique
+  messages  Message[]
+  members   chatMember[]
+  updatedAt DateTime     @updatedAt
+  createdAt DateTime     @default(now())
+}
+
+model Message {
+  id               String     @id @default(uuid())
+  chatId           String
+  senderId         String
+  sender           String
+  type             CONTENT    @default(TEXT)
+  content          String
+  readBy           chatMember @relation(fields: [chatMemberUserId, chatMemberChatId], references: [userId, chatId])
+  updatedAt        DateTime   @updatedAt
+  createdAt        DateTime   @default(now())
+  chat             Chats      @relation(fields: [chatId], references: [id])
+  chatMemberUserId String
+  chatMemberChatId String
+}
+
+model Contacts {
+  replies   Int      @default(0)
+  id        String   @id @default(uuid())
+  type      CONTACT  @default(MESSAGE)
+  email     String?
+  name      String
+  content   String
+  senderId  String?
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String            @id @default(uuid())
+  read      Boolean           @default(false)
+  type      NOTIFICATIONTYPE
+  class     NOTIFICATIONCLASS
+  content   String
+  link      String?
+  userId    String
+  updatedAt DateTime          @updatedAt
+  createdAt DateTime          @default(now())
+  user      user              @relation(fields: [userId], references: [id])
+}
+
+model OTP {
+  code      String   @unique
+  type      String
+  expired   Boolean  @default(false)
+  targetId  String
+  validity  Int      @default(5)
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  id        String   @id @default(uuid())
+}
+
+model Activity {
+  id        String   @id @default(uuid())
+  subject   String
+  status    STATUS
+  type      String
+  class     String
+  content   String
+  userId    String?
+  projectId String?
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  user      user?    @relation(fields: [userId], references: [id])
+  project   Project? @relation(fields: [projectId], references: [id])
+}
+
+model OrgSubscriptions {
+  users       user[]
+  maxMembers  Int              @default(2) //maximum number of members
+  editors     Int              @default(1) //maximum number of editors
+  price       Int              @default(10)
+  discount    Int              @default(0)
+  maxViewKeys Int?
+  id          String           @id @default(uuid())
+  tag         SubscriptionTags @unique @default(BASIC) // subscription name
+}
+
+model ProjectSubscriptions {
+  project     Project[]
+  maxMembers  Int              @default(2) //maximum number of members
+  editors     Int              @default(1) //maximum number of editors
+  price       Int              @default(10)
+  discount    Int              @default(0)
+  maxViewKeys Int?
+  id          String           @id @default(uuid())
+  tag         SubscriptionTags @unique @default(BASIC) // subscription name
+}
+
+model Sandbox {
+  id        String        @id @default(uuid())
+  language  String
+  status    SandboxStatus
+  createdAt DateTime      @default(now())
+  expiresAt DateTime?
+
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Code {
+  id       String        @id @default(uuid())
+  name     String // index.js, app.tsx, src
+  type     CodeType
+  path     String
+  language CodeLanguage? // ONLY for FILE
+  content  String? // ONLY for FILE
+
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id])
+
+  parentId String?
+  parent   Code?   @relation("CodeTree", fields: [parentId], references: [id])
+  children Code[]  @relation("CodeTree")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([name, parentId])
+  @@index([parentId])
+  @@index([projectId])
+}
+
+model Project {
+  icon            String?
+  views           Int                   @default(0)
+  visible         Boolean               @default(true)
+  ownerType       Type                  @default(REGULAR)
+  id              String                @id @default(uuid())
+  user            user                  @relation(fields: [ownerId], references: [id])
+  ownerId         String
+  updatedAt       DateTime              @updatedAt
+  keyRequired     Boolean               @default(true)
+  createdAt       DateTime              @default(now())
+  viewKey         ViewKey[]
+  subscriptionsId String?
+  projectMembers  projectMember[]
+  subscriptions   ProjectSubscriptions? @relation(fields: [subscriptionsId], references: [id])
+
+  /**
+   * PROJECT-DETAILS
+   */
+  about       String?
+  concept     String?
+  allowMirror MIRROR    @default(NONE)
+  lastRun     DateTime?
+  codes       Code[]
+
+  /**
+   * REGULAR-USER-OWNER-SPECIFIC PROPERTIES
+   */
+
+  inMist Boolean?         @default(false)
+  tag    SubscriptionTags @default(BASIC)
+  expiry DateTime? // subscription end date
+  streak Int?             @default(0) // consistent subscription
+
+  /**
+   * PROJECT-AUDIT-TRACKERS *
+   */
+
+  logs       Logs[]
+  activities Activity[]
+  sandboxes  Sandbox[]
+  payments   Payment[]
+}
+
+model user {
+  id            String         @id @default(uuid())
+  name          String         @unique
+  subname       String         @unique
+  icon          String?
+  email         String?
+  password      String
+  passkey       String?
+  type          Type           @default(REGULAR) // determines if a user is an org or normal user
+  visible       Boolean        @default(true) // for others to see user overview
+  blurred       Boolean        @default(false) // for account suspension triggered by user or admin
+  provider      Provider       @default(CUSTOM)
+  updatedAt     DateTime       @updatedAt
+  activities    Activity[]
+  notifications Notification[]
+  createdAt     DateTime       @default(now())
+
+  /**
+   * ORGANIZATION-SPECIFIC PROPERTIES
+   */
+
+  inMist Boolean? @default(false) // determines when an org can no longer utilize project due to lack of subscription payments
+
+  tag          SubscriptionTags?
+  subscription OrgSubscriptions? @relation(fields: [tag], references: [tag])
+  expiry       DateTime? // subscription end date
+  streak       Int?              @default(0) // consistent subscription streak
+  projects     Project[]
+  orgMembers   orgMember[]
+  targets      Payment[]         @relation("target") // org subscription - user pays for self
+  payments     Payment[]         @relation("payer") // all paymets made by the user
+}

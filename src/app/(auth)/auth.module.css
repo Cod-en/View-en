@@ -1,0 +1,206 @@
+.form {
+  flex: 1;
+  gap: 20px;
+  width: 90%;
+  display: flex;
+  transition: 0.5s;
+  font-weight: 600;
+  max-width: 525px;
+  padding: 30px 10px;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+.form span svg {
+  width: 23px;
+  height: 23px;
+}
+.oauth {
+  gap: 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.oauth::before {
+  width: 90%;
+  content: '';
+  border-radius: 5px;
+  margin-bottom: 25px;
+  border: 1px solid var(--foreground);
+}
+.input,
+.form .input {
+  width: 100%;
+  display: flex;
+  transition: 0.5s;
+  transition: 0.3s;
+  padding: 8px 20px;
+  border-radius: 30px;
+  padding-right: 35px;
+  border: solid var(--purple) 2px;
+  box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.23), 0 5px 8px rgba(0, 0, 0, 0.15);
+}
+.oauth .input {
+  border-color: var(--foreground);
+  border-bottom-right-radius: 10px;
+}
+.form input {
+  width: 100%;
+  border-radius: 0;
+}
+.form button svg {
+  margin-right: 5px
+}
+.form button,
+.contact span {
+  gap: 5px;
+  width: 100%;
+  color: white;
+  display: flex;
+  transition: 0.5s;
+  padding: 10px 15px;
+  border-radius: 25px;
+  align-items: center;
+  justify-content: center;
+  border-bottom-left-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.282), 0 2px 5px rgba(0, 0, 0, 0.282);
+}
+.regular {
+  gap: 10px;
+  width: 100%;
+  display: flex;
+  transition: 0.5s;
+  align-items: flex-end;
+  flex-direction: column;
+}
+.regular p {
+  width: 100%;
+  min-height: 20px;
+}
+.regular button {
+  width: 150px;
+  padding: 5px 10px;
+  border-bottom-left-radius: 25px;
+  border-bottom-right-radius: 10px;
+  background-color: var(--foreground);
+}
+.user-type {
+  gap: 20px;
+  display: flex;
+}
+.user-type span {
+  gap: 0;
+  display: flex;
+  cursor: pointer;
+  transition: 0.5s;
+  padding: 7px 15px;
+  align-items: center;
+  border-radius: 15px;
+  color: var(--taint);
+  background-color: var(--light);
+  box-shadow: 0 0 8px -3px rgba(0, 0, 0, 0.25), 0 3px 5px rgba(19, 5, 5, 0.1);
+  background-image: linear-gradient( to right , rgba(0, 0, 0, 0.1), transparent);
+}
+.user-type span:first-child::after {
+  transition: 0.5s;
+  content: 'anization';
+}
+.user-type .inverted {
+  color: var(--light) !important;
+  background-color: var(--taint);
+}
+.user-type span:hover {
+  opacity: 0.8;
+  color: var(--primary);
+}
+.user-type span.inverted:hover {
+  opacity: 0.8;
+  background-color: var(--primary);
+}
+.contact {
+  gap: 3px;
+  display: flex;
+  align-items: center;
+}
+.contact button {
+  min-width: 132px;
+  border-radius: 5px 25px 25px 5px;
+}
+.contact span {
+  cursor: pointer;
+  background-color: var(--taint);
+  border-radius: 25px 5px 5px 25px;
+}
+.contact menu div {
+  left: 0;
+  gap: 5px;
+  top: 50px;
+  z-index: 1;
+  opacity: 0;
+  display: flex;
+  padding: 5px 0;
+  transition: 0.5s;
+  position: absolute;
+  color: var(--taint);
+  pointer-events: none;
+  flex-direction: column;
+  background-color: var(--light);
+  border-radius: 5px 25px 25px 5px;
+  box-shadow: 0 0 8px -3px rgba(0, 0, 0, 0.25), 0 3px 5px rgba(19, 5, 5, 0.1);
+}
+.contact menu div p {
+  gap: 15px;
+  display: flex;
+  cursor: pointer;
+  transition: 0.5s;
+  padding: 3px 15px;
+  align-items: center;
+  white-space: nowrap;
+}
+.contact menu.active div {
+  top: 47px;
+  opacity: 1;
+  pointer-events: all;
+}
+.contact menu div p:hover {
+  color: var(--purple);
+}
+.error {
+  width: 90%;
+  text-align: end;
+  color: var(--error);
+}
+.success {
+  width: 90%;
+  text-align: end;
+  color: var(--green);
+}
+.text {
+  width: 90%;
+  text-align: end;
+}
+.alt {
+  gap: 15px;
+  width: 90%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+.alt a {
+  gap: 3px;
+  gap: 10px;
+  display: flex;
+  align-items: center;
+  color: var(--bright);
+}
+
+@media screen and ( max-width: 400px ) {
+  .form{
+    width: 100%;
+  }
+  .user-type span:first-child::after {
+    content: '';
+  }
+}

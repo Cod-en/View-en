@@ -1,0 +1,267 @@
+.searchbar {
+  gap: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+.search {
+  gap: 3px;
+  display: flex;
+  align-items: stretch;
+}
+.search span,
+.filters menu span {
+  color: white;
+  cursor: pointer;
+  transition: 0.5s;
+  padding: 7.5px 15px;
+  background-color: var(--taint);
+  border-radius: 5px 25px 25px 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.282), 0 2px 5px rgba(0, 0, 0, 0.282);
+}
+.search input,
+.filters menu span:last-of-type {
+  width: 100%;
+  font-weight: 600;
+  min-width: 132px;
+  transition: 0.5s;
+  padding: 10px 15px;
+  color: var(--taint);
+  border-radius: 25px 5px 5px 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.282), 0 2px 5px rgba(0, 0, 0, 0.282);
+}
+.search input:focus {
+  background-color: var(--light);
+}
+.hero {
+  gap: 50px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 50px 10px;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.hero p {
+  max-width: 600px;
+}
+.hero section {
+  gap: 10px;
+  display: flex;
+  font-size: 18px;
+  flex-direction: column;
+  animation: section 1s linear 1 forwards;
+}
+.hero section h2 svg {
+  min-width: 40px;
+  min-height: 40px;
+  color: var(--primary);
+}
+.hero .checkmark {
+  width: 17px;
+  padding: 2px;
+  height: 17px;
+  border-radius: 100%;
+  border: 2px solid currentColor;
+}
+.hero div {
+  gap: 20px;
+  display: flex;
+  padding: 10px 0;
+  flex-wrap: wrap;
+}
+.hero div a,
+.hero div button {
+  gap: 10px;
+  display: flex;
+  font-size: 0.9em;
+  padding: 5px 15px;
+  text-align: start;
+  align-items: center;
+  border-radius: 12px;
+  border: 2px solid var(--purple);
+}
+.hero div a:hover {
+  color: var(--light);
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+.hero div button {
+  color: var(--light);
+  background-color: var(--purple);
+}
+.hero .effect {
+  gap: 20px;
+  width: 90%;
+  padding: 50px;
+  max-width: 500px;
+  text-align: center;
+  align-items: center;
+  border-radius: 25px;
+  background-color: var(--light);
+  border: 1px solid rgb(198 193 225);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+}
+.hero .effect menu p {
+  z-index: 1;
+  padding: 10px;
+  display: flex;
+  position: absolute;
+  border-radius: 13px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.251);
+  background-color: rgb(from var(--light) r g b / 0.7 );
+}
+.hero .effect .base svg {
+  width: 40px;
+  height: 40px;
+}
+.hero .effect .base {
+  z-index: 0;
+  padding: 10px;
+  min-width: 100px;
+  min-height: 100px;
+  position: relative;
+  border-radius: 20px;
+ animation: base infinite 4s linear forwards;
+}
+.hero .effect menu .last {
+  left: -20px;
+  bottom: -20px;
+ animation: last infinite 8s linear forwards;
+}
+.hero .effect menu .first {
+  top: -20px;
+  right: -10px;
+ animation: first infinite 8s linear forwards;
+}
+@keyframes section {
+  from { top: 40px ; opacity: 0 }
+  to { top: 0 ; opacity: 1 }
+}
+@keyframes base {
+  0% { top: 4px }
+  50% { top: -4px }
+  100% { top: 4px }
+}
+@keyframes last {
+  0% { translate: 0 }
+  25% { translate: 20% }
+  75% { translate: -20% }
+  100% { translate: 0 }
+}
+@keyframes first {
+  0% { rotate: 0 }
+  25% { rotate: -15deg }
+  75% { rotate: 15deg }
+  100% { rotate: 0deg }
+}
+.filters {
+  gap: 20px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10px 15px;
+  justify-content: flex-end;
+}
+.filters menu {
+  gap: 3px;
+  display: flex;
+}
+.filters menu span {
+  background-color: var(--primary);
+  border-radius: 25px 5px 5px 25px;
+}
+.filters menu span:last-of-type {
+  max-width: 80vw;
+  min-width: 110px;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--primary);
+  text-overflow: ellipsis;
+  background-color: var(--light);
+  border-radius: 5px 25px 25px 5px;
+}
+.filters menu div {
+  gap: 3px;
+  right: 0;
+  top: 50px;
+  z-index: 1;
+  opacity: 0;
+  display: flex;
+  padding: 5px 0;
+  transition: 0.3s;
+  font-weight: 600;
+  position: absolute;
+  border-radius: 12px;
+  pointer-events: none;
+  color: var(--primary);
+  flex-direction: column;
+  background-color: var(--light);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.282), 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+.filters menu.active div {
+  opacity: 1;
+  pointer-events: all;
+}
+.filters menu div p {
+  gap: 15px;
+  display: flex;
+  cursor: pointer;
+  padding: 3px 15px;
+  padding-right: 30px;
+  white-space: nowrap;
+  align-items: center;
+}
+.filters menu span span:last-of-type,
+.filters menu div p span:last-of-type {
+  padding: 0;
+  min-width: 0;
+  color: inherit;
+  box-shadow: none;
+  background-color: transparent;
+}
+.ask{
+  gap: 5px;
+  width: 100%;
+  padding: 5px;
+  display: flex;
+  font-weight: 600;
+  border-radius: 20px;
+  color: var(--primary);
+  flex-direction: column;
+  background-color: var(--light);
+  border-bottom-right-radius: 3px;
+  box-shadow: rgba(0, 0, 0, 0.3) 0px 7px 25px -5px;
+}
+.ask p{
+  padding-left: 5px;
+}
+.ask textarea{
+  flex: 1;
+  width: 100%;
+  min-height: 70px;
+  font-size: 1em !important;
+}
+.ask button{
+  display: flex;
+  align-self: end;
+  padding: 5px 10px;
+  align-items: center;
+}
+.ask button::before{
+  left: 0;
+  top: 25%;
+  content: '';
+  height: 50%;
+  position: absolute;
+  border-left:  2px solid var(--secondary)
+}
+@media screen and ( max-width: 500px ) {
+  .hero .effect {
+    width: 100%;
+    padding: 50px 20px;
+  }
+}
