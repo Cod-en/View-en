@@ -1,19 +1,15 @@
 'use client'
 import Link from 'next/link'
 import styles from './plans.module.css'
+import { useFAQ } from '@/context/FAQContext'
 import { ViewenLogo } from '@/components/Header'
 import { useUser } from '@/context/UserProvider'
 import { Ellipses } from '@/components/LoadingBar'
 import { useEffect, useRef, useState } from 'react'
-import { ProjectSubscriptions } from '../../../types'
+import { Faq , Subscriptions } from '../../../types'
 import { classAdd, classRemove, pick } from '@/components/functions'
 import { FileSvg, Leftsvg, VoiceSvg } from '../glass/components/svgPack'
 import { ArrowSvg, BulbSvg, cancelSvg, checkmarkSvg, Csssvg, DashboardSvg, Devsvg, GlobeSvg, LeafSvg, Linksvg, loaderCircleSvg, MenuShortSvg, Moresvg, NotificationSvg, OrgSvg, Packssvg, PlaySvg, PlugSvg, Prosvg, Reactsvg, renderSubscription, Searchsvg, SettingSvg, ShieldSvg, Sparksvg, Sunsvg, SupportSvg, TypeScriptsvg } from '@/components/svgPack'
-
-type FAQ = {
-  answer: string
-  question: string
-}
 
 const Plans = () => {
   const { user } = useUser()
@@ -23,6 +19,7 @@ const Plans = () => {
   const [ value , setValue ] = useState('')
   const [ pause , setPause ] = useState(false)
   const [ shown , setShown ] = useState(false)
+  const { planQuestions: questions } = useFAQ()
   const [ text , setText ] = useState('Enter code to search for or create co-editting sessions.')
 
   const ready = code === value
@@ -36,14 +33,14 @@ const Plans = () => {
   }
 
   const colors = [ 'loadingBar' , 'bright' ,  'burn' , 'green' , 'primary' , 'taint']
-  const fallbackPlans: ProjectSubscriptions[] = [
+  const fallbackPlans: Subscriptions[] = [
     { id: '1' , tag: 'BASIC' , price: 0 , discount: 0 , editors: 1 , maxMembers: 2 , maxViewKeys: 10 },
     { id: '1' , tag: 'STANDARD' , price: 0 , discount: 0 , editors: 3 , maxMembers: 10 , maxViewKeys: 50 },
     { id: '1' , tag: 'DEVELOPMENT' , price: 0 , discount: 0 , editors: 7 , maxMembers: 25 , maxViewKeys: 100 },
     { id: '1' , tag: 'PRO' , price: 0 , discount: 0 , editors: 15 , maxMembers: 75 },
     { id: '1' , tag: 'MAX' , price: 0 , discount: 0 , editors: 25 , maxMembers: 200 },
   ]
-  const fallbackOrgPlans: ProjectSubscriptions[] = [
+  const fallbackOrgPlans: Subscriptions[] = [
     { id: '1' , tag: 'BASIC' , price: 0 , discount: 0 , editors: 1 , maxMembers: 5 , maxViewKeys: 25 },
     { id: '1' , tag: 'STANDARD' , price: 0 , discount: 0 , editors: 5 , maxMembers: 20 , maxViewKeys: 50 },
     { id: '1' , tag: 'DEVELOPMENT' , price: 0 , discount: 0 , editors: 10 , maxMembers: 50 , maxViewKeys: 100 },
@@ -51,32 +48,9 @@ const Plans = () => {
     { id: '1' , tag: 'MAX' , price: 0 , discount: 0 , editors: 40 , maxMembers: 250 },
   ]
 
-  const questions: FAQ[] = [
-    { question: 'What is the difference between Individual, Project, and Organization plans?', answer: 'Individual plans allow you to join and participate in projects on View-en. Project plans apply to a single project and define how many editors, members, and view keys that project can support. Organization plans extend these limits across multiple projects and members within an organization, offering higher capacity and collaboration control.' },
-
-    { question: 'Can I cancel or change plans at any time?' , answer: 'Yes. View-en plans are flexible—you can upgrade, downgrade, or cancel at any time. Changes take effect based on your billing cycle and current usage.'},
-    
-    { question: 'What do editors, members, and view keys mean?', answer: 'Editors are users who can actively modify a project settings. Members are users who can access or collaborate within a project or organization. View keys are limited access tokens that allow external users to view a project without editing permissions.' },
-
-    { question: 'How do I choose the right plan for my needs?', answer: 'You can choose plans based on your priorities, team size and load level. Leafs with larger tasks, members or urgency may require higher plans compared to personal, medium-sized ones. Public view limitations could also be considered in case of beta testings or showcasing portfolio.' },
-
-    { question: 'What happens when I upgrade my plan?', answer: 'Upgrading increases your limits instantly—more editors, more members, and more view keys. Your existing projects and data remain unchanged, but you gain access to expanded capacity immediately.' },
-
-    { question: 'What happens when I downgrade my plan?', answer: 'Downgrading reduces your limits. If your current usage exceeds the new plan limits, you may need to remove members or reduce usage before the downgrade fully applies.' },
-
-    { question: 'Can I switch between Project and Organization plans?', answer: 'No. Project plans are strictly for regular users creating projects. Organizational plans are for users registered as organizations on View-en' },
-
-    { question: 'How often am I billed for a plan?', answer: 'Plans are billed on a monthly or yearly basis depending on your selected billing cycle. You can choose to enable or disable recurring billing at any time from your account or leaf settings.' },
-
-    { question: 'What happens if I exceed my plan limits?', answer: 'If you reach your plan limits (editors, members, or view keys), you will need to upgrade your plan or reduce usage before adding more users or access.' },
-
-    { question: 'Are free plans available?', answer: 'Yes. BASIC project plans are available with limited capacity, allowing you to get started with small teams and minimal collaboration needs.' }
-  ]
-
-
   // const QuestionSet = ({ faq }: { faq: FAQ }) => 
 
-  const PlanCard = ({ index , plan }: { index: number , plan: ProjectSubscriptions }) => {
+  const PlanCard = ({ index , plan }: { index: number , plan: Subscriptions }) => {
     const color = colors[index] || 'primary'
     const charge = plan.price / plan.maxMembers || 0
     const getColor = ( num: number ) => `rgb(from var(--${color}) r g b / .${num})`
@@ -265,7 +239,7 @@ const Plans = () => {
           <h2> Individual Plans </h2>
         </div>
         <div className={styles.cards}>
-          { fallbackPlans.map(( plan: ProjectSubscriptions , i: number ) => <PlanCard key={i} index={i} plan={plan} />)}
+          { fallbackPlans.map(( plan: Subscriptions , i: number ) => <PlanCard key={i} index={i} plan={plan} />)}
         </div>
       </section>
 
@@ -400,7 +374,7 @@ const Plans = () => {
           <h2> Organization Plans </h2>
         </div>
         <div className={styles.cards}>
-          { fallbackOrgPlans.map(( plan: ProjectSubscriptions , i: number ) => <PlanCard key={i} index={i} plan={plan} />)}
+          { fallbackOrgPlans.map(( plan: Subscriptions , i: number ) => <PlanCard key={i} index={i} plan={plan} />)}
         </div>
       </section>
       
@@ -416,7 +390,7 @@ const Plans = () => {
           <h2> Resolve answers to your questions {Packssvg('min-w-8 min-h-8 mb-1')}</h2>
           <p className='text-[16px] font-semibold'> Get Support regarding View-en plans and options on our help pages, FAQs, live chat and direct messaging. </p>
           <div className={styles.sets}>
-            {questions.map(( faq: FAQ , i: number ) => {
+            {questions.map(( faq: Faq , i: number ) => {
               const h2Ref = useRef<HTMLDivElement>(null)
               const divRef = useRef<HTMLDivElement>(null)
               const [ height , setHeight ] = useState(20)

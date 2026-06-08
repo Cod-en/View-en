@@ -114,7 +114,7 @@ const Support = () => {
           <div className="flex gap-5 flex-wrap items-center justify-around">
             <a href={`mailto:${ emails }`} className="flex gap-2 items-center" style={{ fontWeight: 600 }}>{Mailsvg()} <span> Mail us </span></a>
             <a href={`tel:${ tels?.trim() }`} className="flex gap-2 items-center" style={{ fontWeight: 600 }}>{callSvg()} <span> Call us </span></a>
-            <Link href='/help/faq' className="flex gap-2 items-center" style={{ fontWeight: 600 }}> {Searchsvg('BIG stroke-[currentColor]')} Browse FAQ </Link>
+            <Link href='/faq' className="flex gap-2 items-center" style={{ fontWeight: 600 }}> {Searchsvg('BIG stroke-[currentColor]')} Browse FAQ </Link>
             <Link href='/support/live' className="flex gap-2 items-center" style={{ fontWeight: 600 }}> {PlaySvg('p-px stroke-[currentColor]')} Live Support </Link>
           </div>
         </h3>

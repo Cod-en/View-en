@@ -56,8 +56,8 @@ const Signin = () => {
   const handleLogin = async (e: React.FormEvent) => {
     setError('')
     e.preventDefault()
-    if (!name) return setError('Please enter username for recovery.')
-    if (!password) return setError('Please fill in user passkey field.')
+    if (!name) return setError('Please enter username.')
+    if (!password) return setError('Please fill in user password.')
 
     setLoading(true)
     const res = await signIn('credentials', {

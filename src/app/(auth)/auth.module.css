@@ -1,15 +1,19 @@
 .form {
-  flex: 1;
+  flex: 2;
   gap: 20px;
-  width: 90%;
+  width: 100%;
   display: flex;
   transition: 0.5s;
   font-weight: 600;
-  max-width: 525px;
-  padding: 30px 10px;
+  max-width: 925px;
+  padding: 30px 5%;
   align-items: center;
+  align-self: flex-end;
   flex-direction: column;
   justify-content: center;
+}
+.form * {
+  max-width: 525px;
 }
 .form span svg {
   width: 23px;
@@ -199,6 +203,7 @@
 @media screen and ( max-width: 400px ) {
   .form{
     width: 100%;
+    padding: 30px 10px;
   }
   .user-type span:first-child::after {
     content: '';

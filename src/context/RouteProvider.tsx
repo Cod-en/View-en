@@ -1,17 +1,18 @@
 "use client"
 import Header from "@/components/Header"
-import Navbar from "@/components/Navbar"
 import { useUser } from "./UserProvider"
+import { useSession } from "next-auth/react"
 import { FirstCase } from "@/utils/functions"
+import Navbar from "@/components/navbar/navbar"
 import LoadingBar from "@/components/LoadingBar"
 import Footer, { BaseLeaf } from "@/components/Footer"
 import { translateText } from "@/components/functions"
 import { useParams, usePathname, useRouter } from "next/navigation"
-import { useContext , createContext, useState, useEffect, SetStateAction } from "react"
-import { useSession } from "next-auth/react"
 import { LoadingPage, RestrictedPage } from "@/components/PageParts"
+import { useContext , createContext, useState, useEffect, SetStateAction } from "react"
 
 interface Route {
+  end: string
   slug: string
   route: string
   paths: string[]
@@ -21,28 +22,30 @@ interface Route {
 
 const Routes = createContext< Route | undefined >( undefined )
 
+export const guestPaths = ['signin', 'signup', 'recover']
+export const userPaths = [ 'leafs', 'profile', 'activity','dashboard']
+export const generalPaths = ['', 'docs', 'help', 'plans', 'sights', 'support', 'recover', 'community', 'glass-playbox']
+
 export const RouteProvider = ({ children }: {children: React.ReactNode }) => {
-  const { user } = useUser()
   const router = useRouter()
-  const { id } = useParams()
   const path = usePathname()
+  const { user } = useUser()
+  const { id } = useParams()
   const paths = path.split('/')
   const { status } = useSession()
   const rootpath = path.split('/')[1]
-  const guestPaths = ['signin', 'signup']
-  const userPaths = [ 'leafs', 'settings', 'activity','dashboard']
-  const generalPaths = ['', 'docs', 'help', 'plans', 'sights', 'support', 'recover', 'community', 'glass-playbox']
+  const slug = typeof id !== 'string' ? '' : id
 
   const [ route , setRoute ] = useState(rootpath)
   const [ notFound , setNotFound ] = useState(false)
   const [ restricted , setRestricted ] = useState(false)
   const [ routes , setRoutes ] = useState< string[] >([ ])
-  const [ slug , setSlug ] = useState( id ? String( id ) : paths[paths.length - 1 ] )
+  const [ end , setEnd ] = useState( id ? String( id ) : paths[paths.length - 1 ] )
 
   const handleRestricted = () => {
-    if ( generalPaths.includes(rootpath)) setRestricted( false )
-    else if ( user && guestPaths.includes(rootpath)) setRestricted( true )
+    if ( user && guestPaths.includes(rootpath)) setRestricted( true )
     else if ( !user && userPaths.includes(rootpath)) setRestricted( true )
+    else setRestricted( false )
   }
 
   const changeMetaData = () => {
@@ -75,7 +78,7 @@ export const RouteProvider = ({ children }: {children: React.ReactNode }) => {
 
   useEffect(()=> {
     setRoute(rootpath)
-    setSlug( id ? String( id ) : paths.pop() || '' )
+    setEnd( id ? String( id ) : paths.pop() || '' )
     setRoutes(( prev: string[] ) => [ ...prev , window.location.href ])
   }, [ path ])
 
@@ -90,7 +93,7 @@ export const RouteProvider = ({ children }: {children: React.ReactNode }) => {
   }, [])
 
   return (
-    <Routes.Provider value={{ slug , paths , route , routes , setNotFound }}>
+    <Routes.Provider value={{ end , slug , paths , route , routes , setNotFound }}>
       <LoadingBar />
       { path === '/glass' ? children :
         <>

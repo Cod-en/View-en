@@ -1,11 +1,12 @@
 import Link from "next/link"
+import Image from "next/image"
 import { signOut } from "next-auth/react"
 import { useUser } from "@/context/UserProvider"
 import { useTheme } from "@/context/ThemeContext"
 import { useRoutes } from "@/context/RouteProvider"
 import { useVariables } from "@/context/VariableContext"
 import { classAdd, classToggle, RemoveOtherClass } from "@/components/functions"
-import { Booksvg, ShuffleSvg, Helpsvg, MenuShortSvg, Nightsvg, ReshuffleSvg, Prosvg, Rocketsvg, SupportSvg, Sunsvg, Linksvg, GlobeSvg, Searchsvg, AppSvg, LogInSvg, DashboardSvg, SettingSvg, NotificationSvg, dblChecksvg, DeleteSvg, ArrowSvg, LogoutSvg } from "./svgPack"
+import { Booksvg, ShuffleSvg, Helpsvg, MenuShortSvg, Nightsvg, ReshuffleSvg, Prosvg, Rocketsvg, SupportSvg, Sunsvg, Linksvg, GlobeSvg, Searchsvg, AppSvg, LogInSvg, DashboardSvg, SettingSvg, NotificationSvg, DeleteSvg, ArrowSvg, LogoutSvg, checkmarkSvg, renderSubscription } from "./svgPack"
 
 type GuestChildren = {
   link: string
@@ -93,7 +94,7 @@ const Header = () => {
               { link: 'Terms and policy', address: '/help/terms', svg: <ViewenLogo className='min-w-[24px!important] min-h-[24px!important]' /> },
               { link: 'Signing in', address: '/help/start-up', svg: LogInSvg() },
               { link: 'Plans', address: '/help/plans', svg: Prosvg('BIG') },
-              { link: 'FAQ', address: '/help/faq', svg: Searchsvg('BIG') },
+              { link: 'FAQ', address: '/faq', svg: Searchsvg('BIG') },
             ]} />
             <GuestNavOptions id='contact' link='Support' address='/support' svg={SupportSvg()} />
             <div className="hidden themes">
@@ -105,37 +106,33 @@ const Header = () => {
         ) : (
           <section id="notification-nav">
             <div className="text-(--light)" style={{ gap: '10px' }}>
-              <button onClick={changeSmartView} className="p-1 border-2 bg-(--primary) rounded-full hover:text-[var(--primary)!important]" style={{ boxShadow: '0 0 10px 1px #0000002f' }}>{MenuShortSvg('p-px')}</button>
-              <button className="p-1 border-2 bg-(--primary) rounded-full hover:text-[var(--primary)!important]" style={{ boxShadow: '0 0 10px 1px #0000002f' }}>{dblChecksvg('BIG')}</button>
-              <button className="p-1 border-2 bg-(--primary) rounded-full hover:text-[var(--primary)!important]" style={{ boxShadow: '0 0 10px 1px #0000002f' }}>{DeleteSvg('BIG')}</button>
+              <button onClick={changeSmartView}>{MenuShortSvg('p-px')}</button>
+              <button>{checkmarkSvg('BIG')}</button>
+              <button>{DeleteSvg('BIG')}</button>
             </div>
-            {notifications.length ? (
-              <></>
-            ) : (
-              <div className='pt-7 px-3 font-bold text-(--primary)'> {NotificationSvg('mr-2.5')} No new notifications. </div>
-            )}
+            <div className='pt-7 px-3 font-bold text-(--primary)'> {NotificationSvg('mr-2.5')} { notifications.length || 'No' } new notifications. </div>
           </section>
         )}
         <section id="user-nav">
           {!user && <Link href='/signin'> {LogInSvg('min-w-6 min-h-6 px')} Sign in </Link>}
           {!user && <Link href='/signup'> <ViewenLogo className='min-w-[24px!important] min-h-[24px!important]' /> Sign up </Link>}
-          {user && <Link href='/dasboard'> {DashboardSvg('', 'currentColor', 'currentColor')} Dashboard </Link>}
+          {user && <Link href='/dashboard'> {DashboardSvg('', 'currentColor', 'currentColor')} Dashboard </Link>}
           {user && <Link href='/profile'> {SettingSvg('mx-0.5 p-px')} Settings </Link>}
           {user && <Link href='/glass'> {ArrowSvg('p-px')} Open Glass </Link>}
-          <div className="themes">
+          <div className="themes pr-10">
             <button className={mode === 'light' ? 'activated' : ''} onClick={() => mode === 'dark' && toggle()}> {Sunsvg()} </button>
             <button className={mode === 'light' ? '' : 'activated'} onClick={() => mode === 'light' && toggle()}> {Nightsvg()} </button>
             {route === 'docs' && <button className={docsTheme === 'enable' ? 'activated' : ''} onClick={() => setDocsTheme(prev => prev === 'enable' ? 'disable' : 'enable')}> {Booksvg('BIG')} </button>}
             {user && <button className='sign-out' onClick={() => signOut()}> {LogoutSvg()} </button>}
           </div>
         </section>
-        {user && <button className="noti actions" onClick={() => { RemoveOtherClass('#notification-nav', 'active', 'header .active'); classToggle('#notification-nav', 'active') }}> {NotificationSvg('BIG')} </button>}
+        {user && <button className={`noti actions ${notifications.length ? 'unread' : ''}`} onClick={() => { RemoveOtherClass('#notification-nav', 'active', 'header .active'); classToggle('#notification-nav', 'active') }}> {NotificationSvg('BIG')} </button>}
 
-        <Link href='/plans' className='plans'> {Prosvg('BIG')} Plans {user?.tag && user?.tag !== 'NONE' ? `- ${user.tag}` : ''}</Link>
+        <Link href='/plans' className='plans'> {renderSubscription(user?.tag ?? '')} { user?.type === 'ORG' ? user?.tag ?? 'Get Plans' : 'Plans' }</Link>
 
         <button id="menu" className="actions" onClick={() => { RemoveOtherClass('#guest-nav', 'active', 'header .active'); classToggle(user ? 'nav' : '#guest-nav', user && window.innerWidth > 500 ? 'inView' : 'active') }}> {MenuShortSvg()} </button>
 
-        <button className="actions" onClick={() => { RemoveOtherClass('#user-nav', 'active', 'header .active'); classToggle('#user-nav', 'active') }}> {user?.name[0] || 'G'} </button>
+        <button className="actions" onClick={() => { RemoveOtherClass('#user-nav', 'active', 'header .active'); classToggle('#user-nav', 'active') }}> { user?.icon ? <Image alt='user icon' src={user.icon} width={20} /> : user?.name[0] || 'G'} </button>
       </section>
     </header>
   )

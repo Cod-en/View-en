@@ -1,10 +1,10 @@
 import { ViewenLogo } from "./Header"
 import { LowerCase, UpperCase } from "@/utils/functions"
-import { GlassLogo } from "@/app/glass/components/svgPack"
+import { GlassLogo, VoiceSvg } from "@/app/glass/components/svgPack"
 
 export const renderType = ( focus?: string ) => {
   const focused = UpperCase( focus )
-  if ( focused === 'REGULAR' ) return BadgeSvg()
+  if ( focused === 'REGULAR' ) return GlobeSvg()
   if ( focused === 'ADMIN' || focused === 'VIEW-EN' || focused === 'OWNER' ) return <ViewenLogo className="stale min-w-[24px!important] min-h-[24px!important] stroke-[currentColor!important]"/>
   return OrgSvg()
 }
@@ -34,9 +34,9 @@ export const renderSubscription = ( focus?: string ) => {
   const focused = UpperCase(focus)
   if ( focused === 'DEVELOPMENT' ) return Devsvg()
   if ( focused === 'STANDARD' ) return Packssvg()
-  if ( focused === 'PRO' ) return Prosvg()
+  if ( focused === 'BASIC' ) return LeafSvg()
   if ( focused === 'MAX' ) return Sparksvg('BIG')
-  return LeafSvg()
+  return Prosvg()
 }
 
 export const renderProvider = ( focus?: string ) => {
@@ -92,7 +92,7 @@ export const renderPage = ( focus?: string ) => {
   if ( focused === 'smart search' ) return BulbSvg()
   if ( focused === 'dashboard' ) return DashboardSvg()
   if ( focused.includes('glass')) return <GlassLogo />
-  if ( focused === 'live support' ) return Rocketsvg('BIG')
+  if ( focused === 'live support' ) return  VoiceSvg(false)
   if ( focused === 'documentations' ) return Booksvg('BIG')
   if ( focused === 'notifications' ) return NotificationSvg()
   if ( focused.includes('leaf')) return <ViewenLogo animate={false} className='min-w-[24px!important] min-h-[24px!important]'/>

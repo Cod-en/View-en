@@ -1,3 +1,4 @@
+import './nav.css';
 import "./globals.css";
 import type { Metadata } from "next";
 import { Outfit , Poppins } from "next/font/google";
@@ -11,6 +12,7 @@ import { SocketProvider } from "@/context/SocketContext";
 import { SessionProvider } from "@/context/SessionContext";
 import { VariableProvider } from "@/context/VariableContext";
 import { InteractionProvider } from "@/context/Interactions";
+import { CommunityProvider } from '@/context/CommunityContext';
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -27,9 +29,7 @@ export const metadata: Metadata = {
   description: "Create and connect to your developer community in seconds. Read, write and view leaves from your code branch... Together is better!",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
+export default function RootLayout({ children }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
@@ -47,7 +47,9 @@ export default function RootLayout({
                       <VariableProvider>
                         <InteractionProvider>
                           <RouteProvider>
-                            {children}
+                            <CommunityProvider>
+                              {children}
+                            </CommunityProvider>
                           </RouteProvider>
                         </InteractionProvider>
                       </VariableProvider>

@@ -88,13 +88,14 @@
 .plans {
   gap: 30px;
   display: flex;
-  min-height: 30vh;
   min-width: 100vw;
+  min-height: 30vh;
   transition: 0.5s;
   padding: 50px 15px;
   align-items: center;
   flex-direction: column;
   color: rgb(45, 34, 87);
+  min-width: calc( 100% + 30px );
   background-color: rgb(from var(--light) r g b / .5);
 }
 
@@ -235,6 +236,7 @@
   border-radius: 30px;
   justify-content: start;
   background-color: var(--light);
+  background-image: linear-gradient(to right, rgba( 0, 0, 0, 0.25 ), transparent );
 }
 
 .plans .cards .main .price h3 {
@@ -385,8 +387,8 @@
 }
 
 .questions section .sets {
-  gap: 10px 15px;
   opacity: 0.85;
+  gap: 10px 15px;
   flex-wrap: wrap;
   padding-block: 30px;
 }
@@ -426,19 +428,19 @@
 }
 
 
-@media screen and (max-width: 1200px) {
+@container (max-width: 1200px) {
   .plans .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media screen and (max-width: 800px) {
+@container (max-width: 800px) {
   .plans .cards {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
 }
 
-@media screen and (max-width: 400px) {
+@container (max-width: 400px) {
   .hero {
     gap: 10px;
     padding: 50px 10px;
@@ -1078,7 +1080,7 @@
   opacity: 1;
 }
 
-@media screen and (max-width: 750px) {
+@container (max-width: 750px) {
   .single {
     padding: 75px 0;
   }
@@ -1163,7 +1165,7 @@
   }
 }
 
-@media screen and ( max-width: 650px ) {
+@container ( max-width: 650px ) {
   .single .illustration .third-card .holder.desktop {
     width: 90%;
     right: auto;
@@ -1174,7 +1176,7 @@
   }
 }
 
-@media screen and ( max-width: 500px ) {
+@container ( max-width: 500px ) {
   .single .illustration .third-card .holder.desktop {
     top: 7.5%;
     min-width: 450px;

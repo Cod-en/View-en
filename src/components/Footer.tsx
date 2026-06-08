@@ -74,7 +74,7 @@ export default function Footer () {
           <Link href='/help/profiles'> {OrgSvg()} Profiles </Link>
           <Link href='/help/security'> {ShieldSvg()} Security </Link>
           <Link href='/help/recovery'> {Padlocksvg()} Recovery </Link>
-          <Link href='/help/faq'> {Searchsvg('BIG')} FAQs </Link>
+          <Link href='/faq'> {Searchsvg('BIG')} FAQs </Link>
         </div>
         <div>
           <Link href='/plans'> {Packssvg()} Plans and pricing </Link>

@@ -1,5 +1,6 @@
 "use client"
 import main from "./../app/main.module.css"
+import faq from "./../app/faq/faq.module.css"
 import authStyles from "./../app/(auth)/auth.module.css"
 import { useContext, createContext, useEffect } from "react"
 import { pick, pickAll, checkIncludes, classRemove } from "@/components/functions"
@@ -27,9 +28,13 @@ export const InteractionProvider = ({ children }: { children: React.ReactNode })
       }
 
       clearDirect(`#main-nav menu`, 'active')
+      clearDirect(`.${main.filter} menu`, main.active)
       clearDirect(`.${main.filters} menu`, main.active)
       clearDirect(`.${authStyles.contact} menu`, authStyles.active)
 
+      clearRelativeStyle(`.${faq.nav}`, `.${faq.ask} button` , faq.inView )
+      clearRelativeStyle(`.${faq.search} .${faq.div}`, `.${faq.search} span button` , faq.active )
+      
       clearRelativeStyle('#user-nav', 'header .actions')
       clearRelativeStyle('#guest-nav', 'header .actions')
       clearRelativeStyle('#notification-nav', 'header .actions')

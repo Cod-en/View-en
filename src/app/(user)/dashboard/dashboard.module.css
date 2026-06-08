@@ -1,0 +1,46 @@
+.set,
+.packs {
+  flex: 2;
+  display: flex;
+  gap: 25px 10px;
+  padding: 25px 0;
+  flex-wrap: wrap;
+  min-width: 275px;
+  align-items: flex-start;
+}
+.set {
+  flex-direction: row-reverse;
+}
+.pack {
+  flex: 1;
+  gap: 10px;
+  display: flex;
+  min-width: 275px;
+  max-height: 200px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  flex-direction: column;
+  border: 2px solid var(--light);
+}
+.pack.not {
+  border: none;
+}
+.packs h2 {
+  gap: 10px;
+  display: flex;
+  font-size: 1.2em;
+  font-weight: 700;
+  align-items: center;
+}
+.invicible {
+  gap: 10px;
+  width: 70%;
+  opacity: 0.8;
+  padding: 10px;
+  display: flex;
+  text-align: end;
+  font-weight: 600;
+  align-self: center;
+  align-items: flex-end;
+  flex-direction: column;
+}

@@ -1,5 +1,6 @@
 nav {
   z-index: 2;
+  width: 50px;
   min-width: 50px;
   transition: 0.5s;
 }
@@ -139,8 +140,7 @@ nav.inView,
   padding: 25px 10px;
   border-right-color: var(--taint);
 }
-#smart-nav .back,
-#smart-nav .category-tag {
+#smart-nav .back {
   gap: 15px;
   display: flex;
   cursor: pointer;
@@ -151,35 +151,70 @@ nav.inView,
   white-space: nowrap;
   background-color: rgba(0, 0, 0, 0.15);
 }
-#smart-nav .category-tag {
-  width: fit-content;
-  color: var(--light);
-  background-color: var(--primary);
-  box-shadow: 0px 5px 8px rgba(0, 0, 0, 0.28);
-}
 #smart-nav .support {
+  flex: 1;
   gap: 10px;
   display: flex;
-  padding: 3px 5px;
-  border-radius: 15px;
-  color: var(--light);
-  background-color: var(--primary);
-  box-shadow: 0px 5px 8px rgba(0, 0, 0, 0.28);
+  flex-direction: column;
 }
-#smart-nav .support span {
-  flex: 1;
-  padding: 3px;
+#smart-nav .support .toggle {
   display: flex;
-  cursor: pointer;
-  transition: 0.3s;
-  align-items: center;
+  transition: 0.5s;
   border-radius: 15px;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.15);
+}
+#smart-nav .support .toggle button {
+  flex: 1;
+  padding: 20px;
+  transition: 0.5s;
   justify-content: center;
 }
-#smart-nav .support span.inValue {
-  color: var(--purple);
+#smart-nav .support .toggle button:first-child {
+  border-radius: 13px;
+  color: var(--background);
+  background-color: var(--foreground);
+  box-shadow: 10px 0 10px -5px rgba(0, 0, 0, 0.15);
+  background-image: linear-gradient( to right , rgb( 0, 0, 0, 0.25 ), transparent );
+}
+#smart-nav .support .toggle.live {
+  color: var(--background);
+  background-color: var(--purple);
+  background-image: linear-gradient( to right , transparent, transparent, rgb( 0, 0, 0, 0.25 ));
+}
+#smart-nav .support .toggle.live button:first-child {
+  color: var(--color);
+  background-image: none;
+  background-color: var(--background);
+  box-shadow: inset -10px 0 10px -5px rgba(0, 0, 0, 0.15);
+}
+#smart-nav .support .chat {
+  gap: 5px;
+  padding: 5px;
+  display: flex;
+  border-radius: 20px;
+  flex-direction: column;
   background-color: var(--light);
-  box-shadow: 0px 5px 8px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.25);
+}
+#smart-nav .support .chat p {
+  display: flex;
+  justify-content: flex-end;
+}
+#smart-nav .support .chat button {
+  padding: 3px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  width: fit-content;
+}
+#smart-nav .support .chat button:hover {
+  background-color: rgb( 0, 0, 0, 0.15 );
+  background-image: linear-gradient( to top left , rgb( 0, 0, 0, 0.15 ), transparent );
+}
+#smart-nav .support .chat textarea {
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 50px;
+  padding: 8px 20px;
 }
 @media screen and ( max-width: 900px ) {
   nav.inView {
@@ -196,6 +231,7 @@ nav.inView,
 @media screen and ( max-width: 500px ) {
   nav,
   nav.inView {
+    width: 0;
     min-width: 0;
   }
   #main-nav,

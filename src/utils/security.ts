@@ -122,7 +122,5 @@ export async function protect( req: Request , options: ProtectOptions ) {
 
   if (!rateLimit.success) return { error: 'Too many attempts. Try again later.' , status: 429 }
 
-  if (options.requireAuth && !token?.id) return { error: 'Unauthorized attempt' , status: 401 }
-
   return { token , error: '' }
 }

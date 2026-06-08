@@ -1,0 +1,564 @@
+-- CreateEnum
+CREATE TYPE "CODETYPE" AS ENUM ('FILE', 'FOLDER');
+
+-- CreateEnum
+CREATE TYPE "MIRROR" AS ENUM ('ALL', 'NONE', 'MEMBERS');
+
+-- CreateEnum
+CREATE TYPE "STATUS" AS ENUM ('FAILED', 'PENDING', 'SUCCESS');
+
+-- CreateEnum
+CREATE TYPE "USERTYPE" AS ENUM ('ORG', 'OWNER', 'REGULAR');
+
+-- CreateEnum
+CREATE TYPE "SANDBOXSTATUS" AS ENUM ('ACTIVE', 'FAILED', 'QUEUED', 'COMPLETE');
+
+-- CreateEnum
+CREATE TYPE "ROLE" AS ENUM ('OWNER', 'EDITOR', 'MEMBERS');
+
+-- CreateEnum
+CREATE TYPE "CONTENT" AS ENUM ('TEXT', 'AUDIO', 'IMAGE', 'VIDEO');
+
+-- CreateEnum
+CREATE TYPE "CONTACTTYPE" AS ENUM ('REPORT', 'MESSAGE', 'ENQUIRY', 'FEEDBACK');
+
+-- CreateEnum
+CREATE TYPE "PROVIDER" AS ENUM ('CUSTOM', 'GITHUB', 'GOOGLE', 'DISCORD');
+
+-- CreateEnum
+CREATE TYPE "JOBSTATUS" AS ENUM ('FULL', 'HIRING', 'OCCUPIED', 'AVAILABLE');
+
+-- CreateEnum
+CREATE TYPE "TAGS" AS ENUM ('MAX', 'PRO', 'BASIC', 'STANDARD', 'DEVELOPMENT');
+
+-- CreateEnum
+CREATE TYPE "LANGUAGES" AS ENUM ('JS', 'MD', 'PY', 'TS', 'CPP', 'CSS', 'HTML', 'JAVA', 'JSON', 'OTHER');
+
+-- CreateEnum
+CREATE TYPE "UPDATETYPE" AS ENUM ('LOGIN', 'CONTACT', 'PROFILE');
+
+-- CreateEnum
+CREATE TYPE "UPDATECLASS" AS ENUM ('BLOCK', 'SIGNUP', 'UPDATE', 'RECOVERY');
+
+-- CreateEnum
+CREATE TYPE "EXTRACLASS" AS ENUM ('BLOCK', 'SIGNUP', 'UPDATE', 'REQUEST', 'RECOVERY', 'RESPONSE');
+
+-- CreateEnum
+CREATE TYPE "DAYS" AS ENUM ('SUN', 'MON', 'TUES', 'WED', 'THURS', 'FRI', 'SAT');
+
+-- CreateEnum
+CREATE TYPE "MONTHS" AS ENUM ('JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUNE', 'JULY', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC');
+
+-- CreateTable
+CREATE TABLE "FAQ" (
+    "answer" TEXT,
+    "category" TEXT[],
+    "question" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "FAQ_pkey" PRIMARY KEY ("question")
+);
+
+-- CreateTable
+CREATE TABLE "DOCS" (
+    "id" TEXT NOT NULL,
+    "slug" TEXT NOT NULL,
+    "title" TEXT NOT NULL,
+    "content" TEXT NOT NULL,
+    "category" TEXT[],
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "DOCS_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "HELPS" (
+    "id" TEXT NOT NULL,
+    "slug" TEXT NOT NULL,
+    "title" TEXT NOT NULL,
+    "content" TEXT NOT NULL,
+    "category" TEXT[],
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "HELPS_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "CONTACTS" (
+    "replies" INTEGER NOT NULL DEFAULT 0,
+    "id" TEXT NOT NULL,
+    "type" "CONTACTTYPE" NOT NULL DEFAULT 'MESSAGE',
+    "email" TEXT,
+    "content" TEXT NOT NULL,
+    "senderId" TEXT,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "CONTACTS_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "MESSAGE" (
+    "id" TEXT NOT NULL,
+    "chatId" TEXT NOT NULL,
+    "sender" TEXT NOT NULL,
+    "type" "CONTENT" NOT NULL DEFAULT 'TEXT',
+    "content" TEXT NOT NULL,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "senderId" TEXT NOT NULL,
+
+    CONSTRAINT "MESSAGE_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "CHATS" (
+    "name" TEXT NOT NULL,
+    "ownerId" TEXT NOT NULL,
+    "targetId" TEXT NOT NULL,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "CHATS_pkey" PRIMARY KEY ("targetId")
+);
+
+-- CreateTable
+CREATE TABLE "OTP" (
+    "code" TEXT NOT NULL,
+    "type" TEXT NOT NULL,
+    "expired" BOOLEAN NOT NULL DEFAULT false,
+    "targetId" TEXT NOT NULL,
+    "validity" INTEGER NOT NULL DEFAULT 5,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "OTP_pkey" PRIMARY KEY ("code")
+);
+
+-- CreateTable
+CREATE TABLE "LOGS" (
+    "id" TEXT NOT NULL,
+    "content" TEXT NOT NULL,
+    "projectId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "LOGS_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "VIEWKEY" (
+    "id" TEXT NOT NULL,
+    "used" INTEGER NOT NULL DEFAULT 0,
+    "key" TEXT NOT NULL,
+    "projectId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "VIEWKEY_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ORGMEMBER" (
+    "role" "ROLE" NOT NULL,
+    "name" TEXT NOT NULL,
+    "orgId" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "joinedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "ORGMEMBER_pkey" PRIMARY KEY ("userId","orgId")
+);
+
+-- CreateTable
+CREATE TABLE "PROJECTMEMBER" (
+    "role" "ROLE" NOT NULL,
+    "name" TEXT NOT NULL,
+    "projectId" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "joinedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "PROJECTMEMBER_pkey" PRIMARY KEY ("userId","projectId")
+);
+
+-- CreateTable
+CREATE TABLE "CHATMEMBER" (
+    "role" "ROLE" NOT NULL,
+    "name" TEXT NOT NULL,
+    "chatId" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "joinedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "id" TEXT NOT NULL,
+
+    CONSTRAINT "CHATMEMBER_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ORGSUBSCRIPTIONS" (
+    "maxMembers" INTEGER NOT NULL DEFAULT 2,
+    "editors" INTEGER NOT NULL DEFAULT 1,
+    "price" INTEGER NOT NULL DEFAULT 10,
+    "discount" INTEGER NOT NULL DEFAULT 0,
+    "keyRequired" BOOLEAN NOT NULL DEFAULT true,
+    "maxViewKeys" INTEGER,
+    "id" TEXT NOT NULL,
+    "tag" "TAGS" NOT NULL DEFAULT 'BASIC',
+
+    CONSTRAINT "ORGSUBSCRIPTIONS_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "PROJECTSUBSCRIPTIONS" (
+    "maxMembers" INTEGER NOT NULL DEFAULT 2,
+    "editors" INTEGER NOT NULL DEFAULT 1,
+    "price" INTEGER NOT NULL DEFAULT 10,
+    "discount" INTEGER NOT NULL DEFAULT 0,
+    "keyRequired" BOOLEAN NOT NULL DEFAULT true,
+    "maxViewKeys" INTEGER,
+    "id" TEXT NOT NULL,
+    "tag" "TAGS" NOT NULL DEFAULT 'BASIC',
+
+    CONSTRAINT "PROJECTSUBSCRIPTIONS_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "PAYMENTS" (
+    "id" TEXT NOT NULL,
+    "amount" INTEGER NOT NULL,
+    "currency" TEXT NOT NULL,
+    "status" "STATUS" NOT NULL,
+    "userId" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "projectId" TEXT,
+    "payerId" TEXT NOT NULL,
+
+    CONSTRAINT "PAYMENTS_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ACTIVITY" (
+    "id" TEXT NOT NULL,
+    "subject" TEXT NOT NULL,
+    "status" "STATUS" NOT NULL,
+    "type" "UPDATETYPE" NOT NULL,
+    "class" "UPDATECLASS" NOT NULL,
+    "content" TEXT NOT NULL,
+    "userId" TEXT,
+    "projectId" TEXT,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "ACTIVITY_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "NOTIFICATION" (
+    "id" TEXT NOT NULL,
+    "read" BOOLEAN NOT NULL DEFAULT false,
+    "type" "UPDATETYPE" NOT NULL,
+    "class" "EXTRACLASS" NOT NULL,
+    "content" TEXT[],
+    "link" TEXT,
+    "userId" TEXT NOT NULL,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "NOTIFICATION_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "SANDBOX" (
+    "id" TEXT NOT NULL,
+    "language" "LANGUAGES"[],
+    "status" "SANDBOXSTATUS" NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "expiresAt" TIMESTAMP(3),
+    "projectId" TEXT NOT NULL,
+
+    CONSTRAINT "SANDBOX_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "CODE" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "type" "CODETYPE" NOT NULL,
+    "language" "LANGUAGES",
+    "content" TEXT,
+    "projectId" TEXT NOT NULL,
+    "parentId" TEXT,
+    "parentName" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "CODE_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "PUBLISHCODES" (
+    "name" TEXT NOT NULL,
+    "type" "CODETYPE" NOT NULL,
+    "language" "LANGUAGES",
+    "content" TEXT,
+    "id" TEXT NOT NULL,
+    "version" INTEGER NOT NULL,
+    "fileId" TEXT NOT NULL,
+    "parentId" TEXT,
+    "publishId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "PUBLISHCODES_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ACTIVITYTIMELINE" (
+    "id" TEXT NOT NULL,
+    "hours" JSONB NOT NULL,
+    "day" "DAYS" NOT NULL,
+    "month" "MONTHS" NOT NULL,
+    "year" INTEGER NOT NULL,
+    "userId" TEXT NOT NULL,
+    "projectId" TEXT NOT NULL,
+    "totalMinutes" INTEGER NOT NULL DEFAULT 0,
+
+    CONSTRAINT "ACTIVITYTIMELINE_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "PROJECTTIMELINE" (
+    "id" TEXT NOT NULL,
+    "projectId" TEXT NOT NULL,
+    "fileId" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "duration" INTEGER NOT NULL,
+    "changes" INTEGER NOT NULL,
+    "version" INTEGER NOT NULL,
+    "edition" JSONB NOT NULL,
+    "startedAt" TIMESTAMP(3) NOT NULL,
+    "endedAt" TIMESTAMP(3) NOT NULL,
+    "hash" TEXT,
+
+    CONSTRAINT "PROJECTTIMELINE_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "PUBLISH" (
+    "id" TEXT NOT NULL,
+    "version" INTEGER NOT NULL,
+    "changes" INTEGER NOT NULL,
+    "userId" TEXT NOT NULL,
+    "message" TEXT NOT NULL,
+    "ownerId" TEXT NOT NULL,
+    "projectId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "PUBLISH_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "PROJECT" (
+    "icon" TEXT,
+    "name" TEXT NOT NULL,
+    "views" INTEGER NOT NULL DEFAULT 0,
+    "visible" BOOLEAN NOT NULL DEFAULT true,
+    "ownerType" "USERTYPE" NOT NULL DEFAULT 'REGULAR',
+    "id" TEXT NOT NULL,
+    "media" TEXT[],
+    "ownerId" TEXT NOT NULL,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "subscriptionsId" TEXT,
+    "about" TEXT,
+    "concept" TEXT,
+    "allowMirror" "MIRROR" NOT NULL DEFAULT 'NONE',
+    "lastRun" TIMESTAMP(3),
+    "tag" "TAGS" NOT NULL DEFAULT 'BASIC',
+    "inMist" BOOLEAN DEFAULT false,
+    "expiry" TIMESTAMP(3),
+    "streak" INTEGER DEFAULT 0,
+
+    CONSTRAINT "PROJECT_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "USER" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "about" TEXT,
+    "status" "JOBSTATUS",
+    "subname" TEXT NOT NULL,
+    "icon" TEXT,
+    "email" TEXT,
+    "password" TEXT NOT NULL,
+    "passkey" TEXT,
+    "media" TEXT[],
+    "type" "USERTYPE" NOT NULL DEFAULT 'REGULAR',
+    "visible" BOOLEAN NOT NULL DEFAULT true,
+    "blurred" BOOLEAN NOT NULL DEFAULT false,
+    "provider" "PROVIDER" NOT NULL DEFAULT 'CUSTOM',
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "inMist" BOOLEAN DEFAULT false,
+    "tag" "TAGS",
+    "expiry" TIMESTAMP(3),
+    "streak" INTEGER DEFAULT 0,
+
+    CONSTRAINT "USER_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "_CHATMEMBERToMESSAGE" (
+    "A" TEXT NOT NULL,
+    "B" TEXT NOT NULL,
+
+    CONSTRAINT "_CHATMEMBERToMESSAGE_AB_pkey" PRIMARY KEY ("A","B")
+);
+
+-- CreateIndex
+CREATE UNIQUE INDEX "FAQ_question_key" ON "FAQ"("question");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "DOCS_slug_key" ON "DOCS"("slug");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "DOCS_title_key" ON "DOCS"("title");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "HELPS_slug_key" ON "HELPS"("slug");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "HELPS_title_key" ON "HELPS"("title");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "CHATS_targetId_key" ON "CHATS"("targetId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "OTP_code_key" ON "OTP"("code");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "VIEWKEY_projectId_key" ON "VIEWKEY"("projectId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "VIEWKEY_key_projectId_key" ON "VIEWKEY"("key", "projectId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ORGSUBSCRIPTIONS_tag_key" ON "ORGSUBSCRIPTIONS"("tag");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "PROJECTSUBSCRIPTIONS_tag_key" ON "PROJECTSUBSCRIPTIONS"("tag");
+
+-- CreateIndex
+CREATE INDEX "CODE_parentId_idx" ON "CODE"("parentId");
+
+-- CreateIndex
+CREATE INDEX "CODE_projectId_idx" ON "CODE"("projectId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "CODE_name_parentId_key" ON "CODE"("name", "parentId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "PUBLISHCODES_fileId_version_key" ON "PUBLISHCODES"("fileId", "version");
+
+-- CreateIndex
+CREATE INDEX "ACTIVITYTIMELINE_day_year_month_projectId_idx" ON "ACTIVITYTIMELINE"("day", "year", "month", "projectId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ACTIVITYTIMELINE_day_year_month_userId_projectId_key" ON "ACTIVITYTIMELINE"("day", "year", "month", "userId", "projectId");
+
+-- CreateIndex
+CREATE INDEX "PROJECTTIMELINE_fileId_idx" ON "PROJECTTIMELINE"("fileId");
+
+-- CreateIndex
+CREATE INDEX "PROJECTTIMELINE_userId_idx" ON "PROJECTTIMELINE"("userId");
+
+-- CreateIndex
+CREATE INDEX "PROJECTTIMELINE_version_idx" ON "PROJECTTIMELINE"("version");
+
+-- CreateIndex
+CREATE INDEX "PROJECTTIMELINE_projectId_idx" ON "PROJECTTIMELINE"("projectId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "PUBLISH_version_projectId_key" ON "PUBLISH"("version", "projectId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "USER_name_key" ON "USER"("name");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "USER_subname_key" ON "USER"("subname");
+
+-- CreateIndex
+CREATE INDEX "_CHATMEMBERToMESSAGE_B_index" ON "_CHATMEMBERToMESSAGE"("B");
+
+-- AddForeignKey
+ALTER TABLE "MESSAGE" ADD CONSTRAINT "MESSAGE_chatId_fkey" FOREIGN KEY ("chatId") REFERENCES "CHATS"("targetId") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CHATS" ADD CONSTRAINT "CHATS_targetId_fkey" FOREIGN KEY ("targetId") REFERENCES "PROJECT"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "LOGS" ADD CONSTRAINT "LOGS_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "PROJECT"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "VIEWKEY" ADD CONSTRAINT "VIEWKEY_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "PROJECT"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ORGMEMBER" ADD CONSTRAINT "ORGMEMBER_userId_fkey" FOREIGN KEY ("userId") REFERENCES "USER"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PROJECTMEMBER" ADD CONSTRAINT "PROJECTMEMBER_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "PROJECT"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CHATMEMBER" ADD CONSTRAINT "CHATMEMBER_chatId_fkey" FOREIGN KEY ("chatId") REFERENCES "CHATS"("targetId") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PAYMENTS" ADD CONSTRAINT "PAYMENTS_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "PROJECT"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PAYMENTS" ADD CONSTRAINT "PAYMENTS_payerId_fkey" FOREIGN KEY ("payerId") REFERENCES "USER"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PAYMENTS" ADD CONSTRAINT "PAYMENTS_userId_fkey" FOREIGN KEY ("userId") REFERENCES "USER"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ACTIVITY" ADD CONSTRAINT "ACTIVITY_userId_fkey" FOREIGN KEY ("userId") REFERENCES "USER"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ACTIVITY" ADD CONSTRAINT "ACTIVITY_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "PROJECT"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "NOTIFICATION" ADD CONSTRAINT "NOTIFICATION_userId_fkey" FOREIGN KEY ("userId") REFERENCES "USER"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "SANDBOX" ADD CONSTRAINT "SANDBOX_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "PROJECT"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CODE" ADD CONSTRAINT "CODE_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "PROJECT"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CODE" ADD CONSTRAINT "CODE_parentId_fkey" FOREIGN KEY ("parentId") REFERENCES "CODE"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PUBLISHCODES" ADD CONSTRAINT "PUBLISHCODES_publishId_fkey" FOREIGN KEY ("publishId") REFERENCES "PUBLISH"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PUBLISHCODES" ADD CONSTRAINT "PUBLISHCODES_parentId_fkey" FOREIGN KEY ("parentId") REFERENCES "PUBLISHCODES"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PROJECTTIMELINE" ADD CONSTRAINT "PROJECTTIMELINE_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "PROJECT"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PUBLISH" ADD CONSTRAINT "PUBLISH_userId_fkey" FOREIGN KEY ("userId") REFERENCES "USER"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PROJECT" ADD CONSTRAINT "PROJECT_ownerId_fkey" FOREIGN KEY ("ownerId") REFERENCES "USER"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PROJECT" ADD CONSTRAINT "PROJECT_subscriptionsId_fkey" FOREIGN KEY ("subscriptionsId") REFERENCES "PROJECTSUBSCRIPTIONS"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "USER" ADD CONSTRAINT "USER_tag_fkey" FOREIGN KEY ("tag") REFERENCES "ORGSUBSCRIPTIONS"("tag") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "_CHATMEMBERToMESSAGE" ADD CONSTRAINT "_CHATMEMBERToMESSAGE_A_fkey" FOREIGN KEY ("A") REFERENCES "CHATMEMBER"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "_CHATMEMBERToMESSAGE" ADD CONSTRAINT "_CHATMEMBERToMESSAGE_B_fkey" FOREIGN KEY ("B") REFERENCES "MESSAGE"("id") ON DELETE CASCADE ON UPDATE CASCADE;

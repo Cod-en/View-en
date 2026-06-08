@@ -3,21 +3,27 @@ import Link from "next/link"
 import main from "./../../main.module.css"
 import { useEffect, useState } from "react"
 import { FirstCase } from "@/utils/functions"
-import { useDocs } from "@/context/DocsContext"
 import style from "./../../docs-help.module.css"
 import { Docs as docs } from "../../../../types"
 import { SearchBar } from "@/components/InputPack"
 import { useRoutes } from "@/context/RouteProvider"
+import { Titles, useDocs } from "@/context/DocsContext"
 import { useVariables } from "@/context/VariableContext"
 import { Linksvg, Searchsvg, loaderCircleSvg, Refreshsvg , renderDocs , Bugsvg, NetworkSvg, ReshuffleSvg } from "@/components/svgPack"
 
 const Docs = () => {
+  const [ error , setError ] = useState('')
   const { slug , setNotFound } = useRoutes()
   const [ search , setSearch ] = useState('')
-  const [ related , setRelated ] = useState< docs[] >([])
-  const { docs , error , fallback , loading , setRetry } = useDocs()
+  const [ retry , setRetry ] = useState(true)
+  const [ related , setRelated ] = useState< Titles[] >([])
   const { setSupportType , docsBarToggled , setDocsBarToggled } = useVariables()
-  const [ doc , setDocs ] = useState< docs | undefined >( docs.find( d => slug === d.slug ))
+  const { docs , titles , fallback , setDocs , setTitles , setRetry: refetch , error: errors , loading: isLoading } = useDocs()
+  
+  const target =  docs.find( d => slug === d.slug )
+  const loaded =  titles.find( d => slug === d.slug )
+  const [ doc , setDoc ] = useState< docs | undefined >( target )
+  const [ loading , setLoading ] = useState( target ? false : true )
 
   const baseLinkStyles = "flex gap-2.5 items-center"
 
@@ -34,24 +40,61 @@ const Docs = () => {
     <> {FirstCase(start)} <strong>{end}</strong> </>
   )}
 
-  useEffect(()=>{
-    let checked: docs[] = []
-    const target = docs.find( d => slug === d.slug ) || doc
-    if ( !loading && error && !target && !docs.length ) setRetry( v => !v )
+  const getRelated = (doc: docs | undefined ) => {
+    let checked: Titles[] = []
+    const target = loaded || doc
 
-    setDocs( target )
-    setRelated( docs.filter( d => target?.category.map( category => {
+    setRelated( titles.filter( d => target?.category.map( category => {
       const inIt = d !== doc && d.category.includes( category )
-      inIt && !checked.includes( d )
-      inIt && checked.push( d ) // removes dupilcate
+      inIt && !checked.includes( d ) && checked.push( d ) // removes dupilcate
     })))
+  }
 
-    if ( !target ) setNotFound( true )
+  const getDoc = async () => {
+    if ( doc ) return
+    else {
+      setError('')
+      setLoading( true )
+      try {
+        const attempt = await fetch(`/api/docs/${slug}`, {
+          headers: { "Content-Type": "application/json" }
+        })
 
-    return () => {
-      setNotFound( false )
+        const contentType = attempt.headers.get('content-type')
+        if (!contentType || !contentType.includes('application/json')) {
+          setError('Failed to receive response. Restore internet connection and try again.')
+          setNotFound( true )
+          setLoading( false )
+          return
+        }
+
+        const result = await attempt.json()
+        if (!attempt.ok) {
+          setNotFound( true )
+          setError( result.error || "Failed to get documentations." )
+        } else {
+          setDoc( result )
+          getRelated( result )
+          setDocs( prev => [ result , ...prev.filter( d => d.id !== result.id )])
+          if ( !loaded ) setTitles( prev => [{ slug , title: result.title , category: result.category } , ...prev ])
+        }
+        setLoading( false )
+      } catch {
+        setError("Unexpected error occured. Please restore internet connection and try again.")
+      }
     }
+  }
+
+  useEffect(()=>{
+    getDoc()
+    getRelated(doc)
+    if ( !isLoading && errors && !titles.length ) refetch( v => !v )
+    return () => setNotFound( false )
   }, [ ])
+
+  useEffect(() => {
+    getDoc()
+  } , [ retry ])
 
   return (
     <>
@@ -69,11 +112,11 @@ const Docs = () => {
         { !doc ? <div className='px-2.5 pb-10 pt-15 max-w-5xl flex flex-2 w-10/12 gap-25 flex-col min-h-100 justify-center items-center font-semibold'>
             <h2 className="flex flex-wrap gap-y-4 gap-x-10 text-[2.25em] text-center items-center">
               { loading ? loaderCircleSvg('BIG min-w-10 min-h-10') : NetworkSvg('BIG min-w-10 min-h-10')}
-              { loading ? "Fetching docs pages." : "Could not find documentation." }
+              { loading ? "Fetching documentation." : "Could not find documentation." }
             </h2>
             <div className={' w-full flex gap-y-8 gap-x-2.5 justify-around max-w-200 flex-wrap'}>
               <p className='w-full flex gap-x-4 gap-y-6 flex-wrap items-center justify-evenly text-center font-medium'>
-                { loading ? "Attempting to get documentations from server." :
+                { loading ? "Attempting to get documentation from server." :
                   error || `${FirstCase(slug)} is not found in the View-en docs titles or categories`}
               </p>
               <Link href='/support' onClick={()=> setSupportType('REPORT')} className={baseLinkStyles}>{Bugsvg()}<span>Report issue</span></Link>
@@ -93,7 +136,7 @@ const Docs = () => {
           <p className="py-5 pl-2.5 font-semibold"> { doc ? 'In this page' : 'No content available.' }</p>
           <h2 className="pb-2.5 pl-2.5 font-semibold"> { related.length ?  "Similar" : "Other" } documentations </h2>
           { related.length ?
-            related.map(( d: docs , i: number ) => (
+            related.map(( d: Titles , i: number ) => (
                 <Link href={d.slug} key={i} className="pl-2.5 opacity-75 hover:text-[var(--purple)!important]" style={{ fontWeight: 500 }}> {d.title} </Link>
             )) : fallback.map(( d: string , i: number ) => (
                 d !== slug && <Link href={d} key={i} className="pl-2.5 opacity-75 hover:text-[var(--purple)!important]" style={{ fontWeight: 500 }}> {FirstCase(d)} </Link>

@@ -1,5 +1,5 @@
 import sendMail, { ContentBlock , Footer } from "./mailr"
-import { NOTIFICATIONCLASS , NOTIFICATIONTYPE, STATUS } from "../../generated/prisma"
+import { EXTRACLASS, STATUS, UPDATECLASS, UPDATETYPE } from "../../types"
 
 type historyKeys = 'profile update' | 'blur success' | 'recovery success' | 'signup'
 type notificationKeys = historyKeys | 'signin error' | 'recovery failure' | 'contact success' | 'signin success' | 'otp success'
@@ -15,7 +15,7 @@ type MailVariables = {
 }
 
 type HistoryVariables = {
-  uid?: string
+  uid: string
   pid?: string
   name?: string
   date?: string
@@ -28,26 +28,26 @@ type NotificationVariables = {
   name?: string
   date?: string
   keyword?: string
-  type?: NOTIFICATIONTYPE
-  class?: NOTIFICATIONCLASS
+  type?: UPDATETYPE
+  class?: EXTRACLASS
 }
 
 type Activity = {
-  type: string
-  class: string
   status: STATUS
   subject: string
   content: string
   userId?: string
+  type: UPDATETYPE
+  class: UPDATECLASS
   projectId?: string
 }
 
 type Notification = {
   link?: string
   userId: string
+  type: UPDATETYPE
+  class: EXTRACLASS
   content: string[]
-  type: NOTIFICATIONTYPE
-  class: NOTIFICATIONCLASS
 }
 
 type notificationObject = {

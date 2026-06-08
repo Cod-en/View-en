@@ -6,8 +6,8 @@ import main from './../app/main.module.css'
 import { useRouter } from 'next/navigation'
 import { FirstCase } from '@/utils/functions'
 import { useUser } from '@/context/UserProvider'
-import { classRemove, classToggle, Return } from './functions'
 import { SetStateAction, useEffect, useState } from 'react'
+import { classRemove, classToggle, Return } from './functions'
 import { Backsvg, GlobeSvg, loaderCircleSvg, LogInSvg, LogoutSvg, Searchsvg } from './svgPack'
 
 export const HomeLink = ({ children , className = '' }: { className?: string , children: React.ReactNode }) => {
@@ -71,7 +71,6 @@ export function LoadingPage () {
 
 export function RestrictedPage ({ scene = 'signed-in' }: { scene?: 'signed-in' | 'signed-out' }) {
 
-  const router = useRouter()
   const [ time , setTime ] = useState(10)
 
   useEffect(()=>{

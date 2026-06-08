@@ -1,13 +1,22 @@
 "use client"
-import { Help as help } from "./../../types"
+import { Helps as help } from "./../../types"
 import { useContext , createContext, useState, useEffect, SetStateAction } from "react"
 
 interface Help {
-  error: string
   helps: help[]
+  error: string
+  titles: Titles[]
   loading: boolean
   fallback: string[]
+  setHelps: React.Dispatch<SetStateAction<help[]>>
   setRetry: React.Dispatch<SetStateAction<boolean>>
+  setTitles: React.Dispatch<SetStateAction<Titles[]>>
+}
+
+export type Titles = {
+  slug: string
+  title: string
+  category: string[]
 }
 
 const Help = createContext< Help | undefined >( undefined )
@@ -16,18 +25,18 @@ export const HelpProvider = ({ children }: {children: React.ReactNode }) => {
   const fallback = ['subscriptions', 'plans', 'start-up', 'interactions', 'services', 'leaf', 'about', 'security', 'terminologies', 'terms and policies']
 
   const [ error , setError ] = useState('')
+  const [ first , setFirst ] = useState(true)
   const [ retry , setRetry ] = useState(false)
   const [ loading , setLoading ] = useState(true)
   const [ helps , setHelps ] = useState< help[] >([])
+  const [ titles , setTitles ] = useState< Titles[] >([])
 
-  const getHelps = async () => {
+  const getTitles = async () => {
     setError('')
     setLoading( true )
     try {
       const attempt = await fetch('/api/help', {
-        headers: {
-          "Content-Type": "application/json"
-        }
+        headers: { "Content-Type": "application/json" }
       })
 
       const contentType = attempt.headers.get('content-type')
@@ -38,25 +47,50 @@ export const HelpProvider = ({ children }: {children: React.ReactNode }) => {
         return
       }
 
-      const help = await attempt.json()
-      if (!attempt.ok) setError( help.error || "Failed to get help pages." )
-      else setHelps( help )
+      const titles = await attempt.json()
+      if (!attempt.ok) setError( titles.error || "Failed to get help titles." )
+      else {
+        setTitles( titles )
+        localStorage.setItem('help-titles', JSON.stringify({
+          titles,
+          timeStamp: Date.now()
+        }))
+      }
       setLoading( false )
     } catch {
+      setLoading(false)
       setError("Unexpected error occured. Please restore internet connection and try again.")
     }
   }
 
-  useEffect(()=> {
-    getHelps()
-  } , [ ])
+  const loadDB = () => {
+    const db = localStorage.getItem('doc-titles')
+    const obj = db ? JSON.parse(db) : { titles: [] , timestamps: 0 }
+
+    const { timeStamps , titles } = obj
+    return { timeStamps , titles }
+  }
+
+  const loadTitles = () => {
+    const { timeStamps , titles } = loadDB()
+    const outdated = Date.now() - timeStamps > 259200000
+    if ( !outdated ) setTitles( titles )
+    else getTitles()
+  }
 
   useEffect(()=> {
-    getHelps()
+    loadTitles()
+    const { timeStamps } = loadDB()
+    return () => localStorage.setItem('doc-titles', JSON.stringify({ titles , timeStamps }))
+  }, [ ])
+
+  useEffect(() => {
+    if ( first ) setFirst(false)
+    else getTitles()
   } , [ retry ])
 
   return (
-    <Help.Provider value={{ helps , error , loading , fallback , setRetry }}>
+    <Help.Provider value={{ helps , titles , error , loading , fallback , setHelps , setTitles, setRetry }}>
       {children}
     </Help.Provider>
   )

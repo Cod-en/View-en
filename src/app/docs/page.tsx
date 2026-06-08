@@ -4,9 +4,8 @@ import { useState } from "react"
 import main from "./../main.module.css"
 import { useRouter } from "next/navigation"
 import { FirstCase } from "@/utils/functions"
-import { Docs as docs } from "../../../types"
-import { useDocs } from "@/context/DocsContext"
 import { SearchBar } from "@/components/InputPack"
+import { Titles, useDocs } from "@/context/DocsContext"
 import { useVariables } from "@/context/VariableContext"
 import { checkmarkSvg, Linksvg, GlobeSvg, loaderCircleSvg, Refreshsvg , renderDocs, Bugsvg, Booksvg, BigBookSvg, AppSvg, Devsvg, Rocketsvg, ArrowSvg, Searchsvg } from "@/components/svgPack"
 
@@ -15,8 +14,8 @@ const Docs = () => {
   const [ doc , setDocs ] = useState('')
   const { setSupportType } = useVariables()
   const [ seen , setSeen ] = useState(false)
-  const [ context , setContext ] = useState< docs[] >([])
-  const { docs , error , loading , fallback , setRetry } = useDocs()
+  const [ context , setContext ] = useState< Titles[] >([])
+  const { titles , error , loading , fallback , setRetry } = useDocs()
 
   const baseLinkStyles = "flex gap-2.5 items-center"
 
@@ -29,9 +28,9 @@ const Docs = () => {
       setContext([])
       return
     }
-    let checked: docs[] = []
-    const direct  = docs.filter( d => d.title.toLocaleLowerCase().includes(doc.toLocaleLowerCase()))
-    const indirect  = docs.filter( d => {
+    let checked: Titles[] = []
+    const direct  = titles.filter( d => d.title.toLocaleLowerCase().includes(doc.toLocaleLowerCase()))
+    const indirect  = titles.filter( d => {
       const inIt = !direct.includes(d)
       inIt && !checked.includes( d ) && d.category.includes(doc.toLocaleLowerCase())
       inIt && checked.push( d ) // removes duplicates
@@ -76,7 +75,7 @@ const Docs = () => {
 
       <div className='px-2.5 pb-10 pt-15 max-w-5xl flex flex-1 w-10/12 gap-25 flex-col justify-center items-center font-semibold'>
         <h2 className="flex flex-wrap gap-y-4 gap-x-10 text-[2.25em] text-center items-center">
-          { !seen && loading &&  doc.trim() ? loaderCircleSvg('BIG min-w-10 min-h-10') : Searchsvg('BIG min-w-10 min-h-10')}
+          { !seen && loading && doc.trim() ? loaderCircleSvg('BIG min-w-10 min-h-10') : Searchsvg('BIG min-w-10 min-h-10')}
           { !doc.trim() ? "Start by searching." : !seen ? loading ? "Fetching documentations." : "Could not find documentation." : `${FirstCase(doc)}.` }
         </h2>
         <div className={' w-full flex gap-y-8 gap-x-2.5 justify-around max-w-200 flex-wrap'}>
@@ -84,7 +83,7 @@ const Docs = () => {
             { !doc.trim() ? "Explore several documentations." :
               !seen ? loading ? "Attempting to get docs from server." :
               error || `${FirstCase(doc)} is not found in the View-en doc titles or categories` :
-              context.map(( d: docs , i: number ) => (
+              context.map(( d: Titles , i: number ) => (
                 <Link href={`/doc/${d.slug}`} key={i} className="flex flex-1 gap-3 min-w-29 items-center justify-center font-semibold whitespace-nowrap" style={{ color:  'var(--purple)' }}> {renderDocs(d.title, 'min-w-[24px!important] min-h-[24px!important]')} {FirstCase(d.title)} </Link>
               ))
             }

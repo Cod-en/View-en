@@ -1,5 +1,6 @@
 'use client'
 import { User } from "../../types"
+import { LowerCase } from "@/utils/functions"
 import { signOut, useSession } from "next-auth/react"
 import { createContext, SetStateAction, useContext, useEffect, useState } from "react"
 
@@ -7,6 +8,7 @@ interface Auth {
   error: string
   status: string
   deleted: boolean
+  loading: boolean
   user: User | null
   setRefresh: React.Dispatch<SetStateAction<boolean>>
   setDeleted: React.Dispatch<SetStateAction<boolean>>
@@ -18,6 +20,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
   const [ error , setError ] = useState('')
   const { data: session , status } = useSession()
   const [ refresh , setRefresh ] = useState(true)
+  const [ loading , setLoading ] = useState(false)
   const [ deleted , setDeleted ] = useState(false)
   const [ user , setUser ] = useState< User | null >( null )
 
@@ -25,7 +28,15 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
     if (status === "authenticated" && session.user) {
       const fetchExtraUserData = async () => {
         setError('')
-        if ( !user ) setUser({ ...session.user, type: 'REGULAR' , blurred: false , visible: true })
+        setLoading( true )
+        if ( !user ) setUser({
+          ...session.user,
+          subname: LowerCase(session.user.name),
+          type: 'REGULAR',
+          blurred: false,
+          visible: true,
+          media: []
+        })
         try {
           const res = await fetch('/api/users/', {
             headers: {
@@ -46,7 +57,9 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
             }
           }
           else setUser({ ...session.user, ...extra })
+          setLoading(false)
         } catch {
+          setLoading(false)
           setError('Failed to load user details. Try again please.')
         }
       };
@@ -57,7 +70,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
   }, [ session , status , refresh ]);
 
   return (
-    <UserContext.Provider value={{ user, status, error, setUser, deleted , setRefresh, setDeleted }}>
+    <UserContext.Provider value={{ user, status, error, deleted , loading , setUser, setRefresh, setDeleted }}>
       { children }
     </UserContext.Provider>
   )

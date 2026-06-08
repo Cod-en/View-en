@@ -3,13 +3,13 @@ import Link from "next/link"
 import { useState } from "react"
 import validator from "validator"
 import style from './../auth.module.css'
-import { getCsrfToken, signIn } from "next-auth/react"
+import { signIn } from "next-auth/react"
 import { ViewenLogo } from "@/components/Header"
 import { Ellipses } from "@/components/LoadingBar"
 import { useSocket } from "@/context/SocketContext"
 import { useVariables } from "@/context/VariableContext"
 import { Input , PasswordTypeToggle } from "@/components/InputPack"
-import { GoogleG , Githubsvg , DiscordSvg , LogInSvg, OrgSvg, BadgeSvg } from "@/components/svgPack"
+import { GoogleG , Githubsvg , DiscordSvg , LogInSvg, OrgSvg, GlobeSvg } from "@/components/svgPack"
 
 type PasswordTypes = 'text' | 'password'
 
@@ -70,7 +70,7 @@ const Signup = () => {
     setError('')
     e.preventDefault()
     if (!name) return setError('Please enter username.')
-    if (!password) return setError('Please fill in user password field.')
+    if (!password) return setError('Please fill in password field.')
     if ( password.length < 8 ) return setError( 'Password is too short.' )
     if ( name.trim().length < 4 ) return setError( 'Username is too short.' )
     if ( !validator.isStrongPassword(password) ) return setError('Password is too weak.')
@@ -110,7 +110,7 @@ const Signup = () => {
         <h2 className="mb-5 text-[2em] font-bold logo-holder"> Sign <strong>up</strong></h2>
         <div className={style['user-type']}>
           <span onClick={()=> !loading && setIsOrg(true) } className={isOrg ? style.inverted : '' }> {OrgSvg('mr-2.5')} Org </span>
-          <span onClick={()=> !loading && setIsOrg(false) } className={!isOrg ? style.inverted : '' }> {BadgeSvg('BIG mr-2.5')} Regular </span>
+          <span onClick={()=> !loading && setIsOrg(false) } className={!isOrg ? style.inverted : '' }> {GlobeSvg('BIG mr-2.5')} Regular </span>
         </div>
         <Input value={name} name='name' classes={style.input} onChange={handleNameChange} placeholder="Username" />
         <div className={style.input}>

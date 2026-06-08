@@ -7,102 +7,326 @@ datasource db {
   provider = "postgresql"
 }
 
-enum CodeType {
+// DATATYPES //
+
+enum tTYPES {
+  USER
+  PROJECT
+}
+
+enum CODETYPE {
   FILE
   FOLDER
+}
+
+enum rTYPE {
+  TRANSFER // acquire target ownership
+  MEMBERSHIP // add to project members
+  RECRUITMENT // add to org members
+  COLLABORATION // request collab
+  ROLE_TRANSFER // add role
 }
 
 enum MIRROR {
   ALL
   NONE
-  USERS
+  MEMBERS
 }
 
 enum STATUS {
   FAILED
-  SUCCESS
   PENDING
+  SUCCESS
 }
 
-enum Type {
+enum USERTYPE {
   ORG
   OWNER
   REGULAR
 }
 
-enum SandboxStatus {
-  QUEUED
+enum SANDBOXSTATUS {
   ACTIVE
   FAILED
-  COMPLETED
+  QUEUED
+  COMPLETE
 }
 
-enum Role {
-  BASIC
+enum ROLE {
   OWNER
   EDITOR
-  CONTRIBUTOR
+  MEMBERS
 }
 
 enum CONTENT {
-  IMG
   TEXT
-  VIDEO
   AUDIO
+  IMAGE
+  VIDEO
 }
 
-enum CONTACT {
+enum CONTACTTYPE {
   REPORT
   MESSAGE
   ENQUIRY
   FEEDBACK
 }
 
-enum Provider {
-  GOOGLE
+enum PROVIDER {
   CUSTOM
   GITHUB
+  GOOGLE
   DISCORD
 }
 
-enum SubscriptionTags {
-  PRO
+enum JOBSTATUS {
+  FULL
+  HIRING
+  OCCUPIED
+  AVAILABLE
+}
+
+enum TAGS {
   MAX
-  NONE
+  PRO
   BASIC
   STANDARD
   DEVELOPMENT
 }
 
-enum CodeLanguage {
-  JS
-  TS
-  PY
+enum LANGUAGES {
+  JS //JavaScript
+  MD // markdown
+  PY //Python
+  TS //TypeScript
   CPP
   CSS
-  JAVA
   HTML
+  JAVA
   JSON
   OTHER
-  MARKDOWN
 }
 
-enum NOTIFICATIONTYPE {
+enum UPDATETYPE {
   LOGIN
-  PROFILE
   CONTACT
+  PROFILE
+  TRANSFER
 }
 
-enum NOTIFICATIONCLASS {
+enum UPDATECLASS {
+  BLOCK
+  SIGNUP
+  UPDATE
+  RECOVERY
+  TRANSFER
+}
+
+enum EXTRACLASS {
   BLOCK
   SIGNUP
   UPDATE
   REQUEST
   RECOVERY
   RESPONSE
+  TRANSFER
 }
 
-model Payment {
+enum DAYS {
+  SUN
+  MON
+  TUES
+  WED
+  THURS
+  FRI
+  SAT
+}
+
+enum MONTHS {
+  JAN
+  FEB
+  MAR
+  APR
+  MAY
+  JUNE
+  JULY
+  AUG
+  SEP
+  OCT
+  NOV
+  DEC
+}
+
+// MODELS //
+
+model FAQ {
+  answer    String?
+  category  String[]
+  question  String   @id @unique
+  createdAt DateTime @default(now())
+}
+
+model DOCS {
+  id        String   @id @default(uuid())
+  slug      String   @unique
+  title     String   @unique
+  content   String
+  category  String[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HELPS {
+  id        String   @id @default(uuid())
+  slug      String   @unique
+  title     String   @unique
+  content   String
+  category  String[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CONTACTS {
+  replies   Int         @default(0)
+  id        String      @id @default(uuid())
+  type      CONTACTTYPE @default(MESSAGE)
+  email     String?
+  content   String
+  senderId  String?
+  updatedAt DateTime    @updatedAt
+  createdAt DateTime    @default(now())
+}
+
+model MESSAGE {
+  id        String       @id @default(uuid())
+  chatId    String
+  sender    String //sender name
+  type      CONTENT      @default(TEXT)
+  content   String
+  updatedAt DateTime     @updatedAt
+  createdAt DateTime     @default(now())
+  senderId  String
+  chat      CHATS        @relation(fields: [chatId], references: [targetId])
+  readBy    CHATMEMBER[]
+}
+
+model CHATS {
+  name      String
+  ownerId   String
+  targetId  String       @id @unique
+  messages  MESSAGE[]
+  members   CHATMEMBER[]
+  updatedAt DateTime     @updatedAt
+  createdAt DateTime     @default(now())
+  project   PROJECT?     @relation(fields: [targetId], references: [id])
+}
+
+model OTP {
+  code      String   @id @unique
+  type      String
+  expired   Boolean  @default(false)
+  targetId  String
+  validity  Int      @default(5)
+  createdAt DateTime @default(now())
+}
+
+model LOGS {
+  id        String   @id @default(uuid())
+  content   String
+  projectId String
+  createdAt DateTime @default(now())
+  project   PROJECT  @relation(fields: [projectId], references: [id])
+}
+
+model VIEWKEY {
+  id        String   @id @default(uuid())
+  used      Int      @default(0)
+  key       String
+  projectId String   @unique
+  createdAt DateTime @default(now())
+  target    PROJECT  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([key, projectId])
+}
+
+model ORGMEMBER {
+  role     ROLE
+  name     String
+  orgId    String
+  userId   String
+  objIcon  String?
+  userIcon String?
+  joinedAt DateTime @default(now())
+  org      USER     @relation(fields: [userId], references: [id])
+
+  @@id([userId, orgId])
+}
+
+model PROJECTMEMBER {
+  role      ROLE
+  name      String
+  projectId String
+  userId    String
+  joinedAt  DateTime @default(now())
+  objIcon   String?
+  userIcon  String?
+  project   PROJECT  @relation(fields: [projectId], references: [id])
+
+  @@id([userId, projectId])
+}
+
+model Collaborator {
+  name      String
+  orgId     String
+  userId    String
+  projectId String
+  objIcon   String?
+  userIcon  String?
+  project   PROJECT @relation(fields: [projectId], references: [id])
+  user      USER    @relation(fields: [userId], references: [id])
+
+  @@unique([userId, projectId])
+  @@index([userId, projectId])
+}
+
+model CHATMEMBER {
+  role     ROLE
+  name     String
+  chatId   String
+  userId   String
+  message  MESSAGE[]
+  objIcon  String?
+  userIcon String?
+  joinedAt DateTime  @default(now())
+  id       String    @id @default(uuid())
+  chat     CHATS     @relation(fields: [chatId], references: [targetId])
+}
+
+model ORGSUBSCRIPTIONS {
+  users       USER[]
+  maxMembers  Int     @default(2) //maximum number of members
+  editors     Int     @default(1) //maximum number of editors
+  price       Int     @default(10)
+  discount    Int     @default(0)
+  keyRequired Boolean @default(true)
+  maxViewKeys Int?
+  id          String  @id @default(uuid())
+  tag         TAGS    @unique @default(BASIC) // subscription name
+}
+
+model PROJECTSUBSCRIPTIONS {
+  projects    PROJECT[]
+  maxMembers  Int       @default(2) //maximum number of members
+  editors     Int       @default(1) //maximum number of editors
+  price       Int       @default(10)
+  discount    Int       @default(0)
+  keyRequired Boolean   @default(true)
+  maxViewKeys Int?
+  id          String    @id @default(uuid())
+  tag         TAGS      @unique @default(BASIC) // subscription name
+}
+
+model PAYMENTS {
   id        String   @id @default(cuid())
   amount    Int
   currency  String
@@ -112,217 +336,81 @@ model Payment {
   updatedAt DateTime @updatedAt
   projectId String?
   payerId   String
-  project   Project? @relation(fields: [projectId], references: [id]) // when payment is ade directly for a project
-  payer     user     @relation(name: "payer", fields: [payerId], references: [id]) // the user who does the payments
-  user      user?    @relation(name: "target", fields: [userId], references: [id], onDelete: Cascade) // when payment is made for a user ( org )
+  project   PROJECT? @relation(fields: [projectId], references: [id]) // when payment is ade directly for a project
+  payer     USER     @relation(name: "payer", fields: [payerId], references: [id]) // the user who does the payments
+  user      USER?    @relation(name: "target", fields: [userId], references: [id], onDelete: Cascade) // when payment is made for a user ( org )
 }
 
-model Logs {
-  id        String   @id @default(uuid())
-  content   String
-  projectId String
-  updatedAt DateTime @updatedAt
-  createdAt DateTime @default(now())
-  project   Project  @relation(fields: [projectId], references: [id])
-}
-
-model FAQ {
-  id        String   @id @default(uuid())
-  answer    String?
-  category  String[]
-  question  String   @unique
-  updatedAt DateTime @updatedAt
-  createdAt DateTime @default(now())
-}
-
-model ViewKey {
-  id        String   @id @default(uuid())
-  key       String
-  projectId String   @unique
-  createdAt DateTime @default(now())
-  target    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-
-  @@unique([key, projectId])
-}
-
-model orgMember {
-  role     Role
-  name     String
-  orgId    String
-  userId   String
-  joinedAt DateTime @default(now())
-  org      user     @relation(fields: [userId], references: [id])
-
-  @@id([userId, orgId])
-}
-
-model projectMember {
-  role      Role
-  name      String
-  projectId String
-  userId    String
-  joinedAt  DateTime @default(now())
-  project   Project  @relation(fields: [projectId], references: [id])
-
-  @@id([userId, projectId])
-}
-
-model chatMember {
-  role     Role
-  name     String
-  chatId   String
-  userId   String
-  message  Message[]
-  joinedAt DateTime  @default(now())
-  chat     Chats     @relation(fields: [chatId], references: [id])
-
-  @@id([userId, chatId])
-}
-
-model Docs {
-  id        String   @id @default(uuid())
-  slug      String
-  title     String
-  content   String
-  category  String[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-model Help {
-  id        String   @id @default(uuid())
-  slug      String
-  title     String
-  content   String
-  category  String[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-model Chats {
-  id        String       @id @default(uuid())
-  name      String
-  ownerId   String
-  targetId  String       @unique
-  messages  Message[]
-  members   chatMember[]
-  updatedAt DateTime     @updatedAt
-  createdAt DateTime     @default(now())
-}
-
-model Message {
-  id               String     @id @default(uuid())
-  chatId           String
-  senderId         String
-  sender           String
-  type             CONTENT    @default(TEXT)
-  content          String
-  readBy           chatMember @relation(fields: [chatMemberUserId, chatMemberChatId], references: [userId, chatId])
-  updatedAt        DateTime   @updatedAt
-  createdAt        DateTime   @default(now())
-  chat             Chats      @relation(fields: [chatId], references: [id])
-  chatMemberUserId String
-  chatMemberChatId String
-}
-
-model Contacts {
-  replies   Int      @default(0)
-  id        String   @id @default(uuid())
-  type      CONTACT  @default(MESSAGE)
-  email     String?
-  name      String
-  content   String
-  senderId  String?
-  updatedAt DateTime @updatedAt
-  createdAt DateTime @default(now())
-}
-
-model Notification {
-  id        String            @id @default(uuid())
-  read      Boolean           @default(false)
-  type      NOTIFICATIONTYPE
-  class     NOTIFICATIONCLASS
-  content   String[]
-  link      String?
-  userId    String
-  updatedAt DateTime          @updatedAt
-  createdAt DateTime          @default(now())
-  user      user              @relation(fields: [userId], references: [id])
-}
-
-model OTP {
-  code      String   @unique
-  type      String
-  expired   Boolean  @default(false)
-  targetId  String
-  validity  Int      @default(5)
-  updatedAt DateTime @updatedAt
-  createdAt DateTime @default(now())
-  id        String   @id @default(uuid())
-}
-
-model Activity {
-  id        String   @id @default(uuid())
+model ACTIVITY {
+  id        String      @id @default(uuid())
   subject   String
   status    STATUS
-  type      String
-  class     String
+  type      UPDATETYPE
+  class     UPDATECLASS
   content   String
   userId    String?
   projectId String?
+  updatedAt DateTime    @updatedAt
+  createdAt DateTime    @default(now())
+  user      USER?       @relation(fields: [userId], references: [id])
+  project   PROJECT?    @relation(fields: [projectId], references: [id])
+}
+
+model NOTIFICATION {
+  id        String     @id @default(uuid())
+  read      Boolean    @default(false)
+  type      UPDATETYPE
+  class     EXTRACLASS
+  content   String[]
+  link      String?
+  userId    String
+  updatedAt DateTime   @updatedAt
+  createdAt DateTime   @default(now())
+  user      USER       @relation(fields: [userId], references: [id])
+}
+
+model REQUEST {
+  id        String   @id @default(uuid())
+  type      rTYPE
+  status    STATUS
   updatedAt DateTime @updatedAt
   createdAt DateTime @default(now())
-  user      user?    @relation(fields: [userId], references: [id])
-  project   Project? @relation(fields: [projectId], references: [id])
+
+  from    String // who is requesting
+  target  String // what you are requesting for
+  towards String // current owner of what you are requesting for
+  promise String? // additional prep talk on request purpose or pledge
+
+  username   String?
+  ownername  String
+  targetname String?
 }
 
-model OrgSubscriptions {
-  users       user[]
-  maxMembers  Int              @default(2) //maximum number of members
-  editors     Int              @default(1) //maximum number of editors
-  price       Int              @default(10)
-  discount    Int              @default(0)
-  maxViewKeys Int?
-  id          String           @id @default(uuid())
-  tag         SubscriptionTags @unique @default(BASIC) // subscription name
-}
-
-model ProjectSubscriptions {
-  project     Project[]
-  maxMembers  Int              @default(2) //maximum number of members
-  editors     Int              @default(1) //maximum number of editors
-  price       Int              @default(10)
-  discount    Int              @default(0)
-  maxViewKeys Int?
-  id          String           @id @default(uuid())
-  tag         SubscriptionTags @unique @default(BASIC) // subscription name
-}
-
-model Sandbox {
+model SANDBOX {
   id        String        @id @default(uuid())
-  language  String
-  status    SandboxStatus
+  language  LANGUAGES[]
+  status    SANDBOXSTATUS
   createdAt DateTime      @default(now())
   expiresAt DateTime?
 
   projectId String
-  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  project   PROJECT @relation(fields: [projectId], references: [id], onDelete: Cascade)
 }
 
-model Code {
-  id       String        @id @default(uuid())
+model CODE {
+  id       String     @id @default(uuid())
   name     String // index.js, app.tsx, src
-  type     CodeType
-  path     String
-  language CodeLanguage? // ONLY for FILE
+  type     CODETYPE
+  language LANGUAGES? // ONLY for FILE
   content  String? // ONLY for FILE
 
   projectId String
-  project   Project @relation(fields: [projectId], references: [id])
+  project   PROJECT @relation(fields: [projectId], references: [id])
 
-  parentId String?
-  parent   Code?   @relation("CodeTree", fields: [parentId], references: [id])
-  children Code[]  @relation("CodeTree")
+  parentId   String?
+  parentName String?
+  parent     CODE?   @relation("CodeTree", fields: [parentId], references: [id])
+  children   CODE[]  @relation("CodeTree")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -332,21 +420,112 @@ model Code {
   @@index([projectId])
 }
 
-model Project {
-  icon            String?
-  views           Int                   @default(0)
-  visible         Boolean               @default(true)
-  ownerType       Type                  @default(REGULAR)
-  id              String                @id @default(uuid())
-  user            user                  @relation(fields: [ownerId], references: [id])
+model PUBLISHCODES {
+  name     String // index.js, app.tsx, src
+  type     CODETYPE
+  language LANGUAGES? // ONLY for FILE
+  content  String? // ONLY for FILE
+  id       String     @id @default(uuid())
+
+  version   Int
+  fileId    String
+  parentId  String?
+  publishId String
+  publish   PUBLISH        @relation(fields: [publishId], references: [id])
+  parent    PUBLISHCODES?  @relation("CodeTree", fields: [parentId], references: [id])
+  children  PUBLISHCODES[] @relation("CodeTree")
+
+  createdAt DateTime @default(now())
+
+  @@unique([fileId, version])
+}
+
+model ACTIVITYTIMELINE {
+  id           String   @id @default(uuid())
+  hours        Json
+  day          DAYS
+  month        MONTHS
+  year         Int
+  userId       String
+  projectId    String
+  totalMinutes Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  @@unique([day, year, month, userId, projectId])
+  @@index([day, year, month, projectId])
+}
+
+model PROJECTTIMELINE {
+  id        String   @id @default(uuid())
+  projectId String
+  fileId    String
+  userId    String
+  orgId     String?
+  duration  Int
+  changes   Int
+  version   Int
+  edition   Json
+  startedAt DateTime
+  endedAt   DateTime
+  hash      String?
+  project   PROJECT? @relation(fields: [projectId], references: [id])
+
+  @@index([fileId])
+  @@index([userId])
+  @@index([version])
+  @@index([projectId])
+}
+
+model PUBLISH {
+  id        String         @id @default(uuid())
+  version   Int
+  changes   Int
+  userId    String
+  message   String
+  ownerId   String
+  projectId String
+  createdAt DateTime       @default(now())
+  files     PUBLISHCODES[]
+  user      USER           @relation(fields: [userId], references: [id])
+
+  @@unique([version, projectId])
+}
+
+model TRANSFER {
+  id        String   @id @default(uuid())
+  type      tTYPES
+  leafId    String?
+  userId    String?
+  ownerId   String
+  leafname  String?
+  username  String?
+  ownername String
+  createdAt DateTime @default(now())
+  leaf      PROJECT? @relation(fields: [leafId], references: [id])
+  owner     USER     @relation("from", fields: [ownerId], references: [id])
+  user      USER?    @relation("towards", fields: [userId], references: [id])
+
+  @@unique([ownerId, userId, leafId])
+}
+
+model PROJECT {
+  icon      String?
+  name      String   @unique
+  subname   String   @unique
+  views     Int      @default(0)
+  visible   Boolean  @default(true)
+  ownerType USERTYPE @default(REGULAR)
+  owner     USER     @relation(fields: [ownerId], references: [id])
+  id        String   @id @default(uuid())
+
+  media           String[]
   ownerId         String
   updatedAt       DateTime              @updatedAt
-  keyRequired     Boolean               @default(true)
   createdAt       DateTime              @default(now())
-  viewKey         ViewKey[]
+  viewKey         VIEWKEY[]
   subscriptionsId String?
-  projectMembers  projectMember[]
-  subscriptions   ProjectSubscriptions? @relation(fields: [subscriptionsId], references: [id])
+  projectMembers  PROJECTMEMBER[]
+  subscriptions   PROJECTSUBSCRIPTIONS? @relation(fields: [subscriptionsId], references: [id])
 
   /**
    * PROJECT-DETAILS
@@ -355,42 +534,50 @@ model Project {
   concept     String?
   allowMirror MIRROR    @default(NONE)
   lastRun     DateTime?
-  codes       Code[]
+  codes       CODE[]
 
   /**
    * REGULAR-USER-OWNER-SPECIFIC PROPERTIES
    */
 
-  inMist Boolean?         @default(false)
-  tag    SubscriptionTags @default(BASIC)
+  tag    TAGS      @default(BASIC)
+  inMist Boolean?  @default(false)
   expiry DateTime? // subscription end date
-  streak Int?             @default(0) // consistent subscription
+  streak Int?      @default(0) // consistent subscription
 
   /**
    * PROJECT-AUDIT-TRACKERS *
    */
 
-  logs       Logs[]
-  activities Activity[]
-  sandboxes  Sandbox[]
-  payments   Payment[]
+  logs          LOGS[]
+  chats         CHATS[]
+  sandboxes     SANDBOX[]
+  payments      PAYMENTS[]
+  activities    ACTIVITY[]
+  timelines     PROJECTTIMELINE[]
+  collaborators Collaborator[]
+  transfers     TRANSFER[]
 }
 
-model user {
+model USER {
   id            String         @id @default(uuid())
   name          String         @unique
+  about         String?
+  status        JOBSTATUS?
   subname       String         @unique
   icon          String?
   email         String?
   password      String
   passkey       String?
-  type          Type           @default(REGULAR) // determines if a user is an org or normal user
+  media         String[]
+  autoAddOn     Boolean
+  type          USERTYPE       @default(REGULAR) // determines if a user is an org or normal user
   visible       Boolean        @default(true) // for others to see user overview
   blurred       Boolean        @default(false) // for account suspension triggered by user or admin
-  provider      Provider       @default(CUSTOM)
+  provider      PROVIDER       @default(CUSTOM)
   updatedAt     DateTime       @updatedAt
-  activities    Activity[]
-  notifications Notification[]
+  activities    ACTIVITY[]
+  notifications NOTIFICATION[]
   createdAt     DateTime       @default(now())
 
   /**
@@ -399,12 +586,16 @@ model user {
 
   inMist Boolean? @default(false) // determines when an org can no longer utilize project due to lack of subscription payments
 
-  tag          SubscriptionTags?
-  subscription OrgSubscriptions? @relation(fields: [tag], references: [tag])
-  expiry       DateTime? // subscription end date
-  streak       Int?              @default(0) // consistent subscription streak
-  projects     Project[]
-  orgMembers   orgMember[]
-  targets      Payment[]         @relation("target") // org subscription - user pays for self
-  payments     Payment[]         @relation("payer") // all paymets made by the user
+  tag           TAGS?
+  subscription  ORGSUBSCRIPTIONS? @relation(fields: [tag], references: [tag])
+  expiry        DateTime? // subscription end date
+  streak        Int?              @default(0) // consistent subscription streak
+  projects      PROJECT[]
+  orgMembers    ORGMEMBER[]
+  targets       PAYMENTS[]        @relation("target") // org subscription - user pays for self
+  payments      PAYMENTS[]        @relation("payer") // all paymets made by the user
+  publishes     PUBLISH[]
+  previous      TRANSFER[]        @relation("from")
+  new           TRANSFER[]        @relation("towards")
+  collaborators Collaborator[]
 }

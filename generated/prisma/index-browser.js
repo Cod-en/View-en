@@ -120,7 +120,150 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
-exports.Prisma.PaymentScalarFieldEnum = {
+exports.Prisma.FAQScalarFieldEnum = {
+  answer: 'answer',
+  category: 'category',
+  question: 'question',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.DOCSScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  content: 'content',
+  category: 'category',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.HELPSScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  content: 'content',
+  category: 'category',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CONTACTSScalarFieldEnum = {
+  replies: 'replies',
+  id: 'id',
+  type: 'type',
+  email: 'email',
+  content: 'content',
+  senderId: 'senderId',
+  updatedAt: 'updatedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.MESSAGEScalarFieldEnum = {
+  id: 'id',
+  chatId: 'chatId',
+  sender: 'sender',
+  type: 'type',
+  content: 'content',
+  updatedAt: 'updatedAt',
+  createdAt: 'createdAt',
+  senderId: 'senderId'
+};
+
+exports.Prisma.CHATSScalarFieldEnum = {
+  name: 'name',
+  ownerId: 'ownerId',
+  targetId: 'targetId',
+  updatedAt: 'updatedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.OTPScalarFieldEnum = {
+  code: 'code',
+  type: 'type',
+  expired: 'expired',
+  targetId: 'targetId',
+  validity: 'validity',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.LOGSScalarFieldEnum = {
+  id: 'id',
+  content: 'content',
+  projectId: 'projectId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.VIEWKEYScalarFieldEnum = {
+  id: 'id',
+  used: 'used',
+  key: 'key',
+  projectId: 'projectId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ORGMEMBERScalarFieldEnum = {
+  role: 'role',
+  name: 'name',
+  orgId: 'orgId',
+  userId: 'userId',
+  objIcon: 'objIcon',
+  userIcon: 'userIcon',
+  joinedAt: 'joinedAt'
+};
+
+exports.Prisma.PROJECTMEMBERScalarFieldEnum = {
+  role: 'role',
+  name: 'name',
+  projectId: 'projectId',
+  userId: 'userId',
+  joinedAt: 'joinedAt',
+  objIcon: 'objIcon',
+  userIcon: 'userIcon'
+};
+
+exports.Prisma.CollaboratorScalarFieldEnum = {
+  name: 'name',
+  orgId: 'orgId',
+  userId: 'userId',
+  projectId: 'projectId',
+  objIcon: 'objIcon',
+  userIcon: 'userIcon'
+};
+
+exports.Prisma.CHATMEMBERScalarFieldEnum = {
+  role: 'role',
+  name: 'name',
+  chatId: 'chatId',
+  userId: 'userId',
+  objIcon: 'objIcon',
+  userIcon: 'userIcon',
+  joinedAt: 'joinedAt',
+  id: 'id'
+};
+
+exports.Prisma.ORGSUBSCRIPTIONSScalarFieldEnum = {
+  maxMembers: 'maxMembers',
+  editors: 'editors',
+  price: 'price',
+  discount: 'discount',
+  keyRequired: 'keyRequired',
+  maxViewKeys: 'maxViewKeys',
+  id: 'id',
+  tag: 'tag'
+};
+
+exports.Prisma.PROJECTSUBSCRIPTIONSScalarFieldEnum = {
+  maxMembers: 'maxMembers',
+  editors: 'editors',
+  price: 'price',
+  discount: 'discount',
+  keyRequired: 'keyRequired',
+  maxViewKeys: 'maxViewKeys',
+  id: 'id',
+  tag: 'tag'
+};
+
+exports.Prisma.PAYMENTSScalarFieldEnum = {
   id: 'id',
   amount: 'amount',
   currency: 'currency',
@@ -132,132 +275,7 @@ exports.Prisma.PaymentScalarFieldEnum = {
   payerId: 'payerId'
 };
 
-exports.Prisma.LogsScalarFieldEnum = {
-  id: 'id',
-  content: 'content',
-  projectId: 'projectId',
-  updatedAt: 'updatedAt',
-  createdAt: 'createdAt'
-};
-
-exports.Prisma.FAQScalarFieldEnum = {
-  id: 'id',
-  answer: 'answer',
-  category: 'category',
-  question: 'question',
-  updatedAt: 'updatedAt',
-  createdAt: 'createdAt'
-};
-
-exports.Prisma.ViewKeyScalarFieldEnum = {
-  id: 'id',
-  key: 'key',
-  projectId: 'projectId',
-  createdAt: 'createdAt'
-};
-
-exports.Prisma.OrgMemberScalarFieldEnum = {
-  role: 'role',
-  name: 'name',
-  orgId: 'orgId',
-  userId: 'userId',
-  joinedAt: 'joinedAt'
-};
-
-exports.Prisma.ProjectMemberScalarFieldEnum = {
-  role: 'role',
-  name: 'name',
-  projectId: 'projectId',
-  userId: 'userId',
-  joinedAt: 'joinedAt'
-};
-
-exports.Prisma.ChatMemberScalarFieldEnum = {
-  role: 'role',
-  name: 'name',
-  chatId: 'chatId',
-  userId: 'userId',
-  joinedAt: 'joinedAt'
-};
-
-exports.Prisma.DocsScalarFieldEnum = {
-  id: 'id',
-  slug: 'slug',
-  title: 'title',
-  content: 'content',
-  category: 'category',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-};
-
-exports.Prisma.HelpScalarFieldEnum = {
-  id: 'id',
-  slug: 'slug',
-  title: 'title',
-  content: 'content',
-  category: 'category',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-};
-
-exports.Prisma.ChatsScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  ownerId: 'ownerId',
-  targetId: 'targetId',
-  updatedAt: 'updatedAt',
-  createdAt: 'createdAt'
-};
-
-exports.Prisma.MessageScalarFieldEnum = {
-  id: 'id',
-  chatId: 'chatId',
-  senderId: 'senderId',
-  sender: 'sender',
-  type: 'type',
-  content: 'content',
-  updatedAt: 'updatedAt',
-  createdAt: 'createdAt',
-  chatMemberUserId: 'chatMemberUserId',
-  chatMemberChatId: 'chatMemberChatId'
-};
-
-exports.Prisma.ContactsScalarFieldEnum = {
-  replies: 'replies',
-  id: 'id',
-  type: 'type',
-  email: 'email',
-  name: 'name',
-  content: 'content',
-  senderId: 'senderId',
-  updatedAt: 'updatedAt',
-  createdAt: 'createdAt'
-};
-
-exports.Prisma.NotificationScalarFieldEnum = {
-  id: 'id',
-  read: 'read',
-  type: 'type',
-  class: 'class',
-  content: 'content',
-  link: 'link',
-  userId: 'userId',
-  updatedAt: 'updatedAt',
-  createdAt: 'createdAt'
-};
-
-exports.Prisma.OTPScalarFieldEnum = {
-  code: 'code',
-  type: 'type',
-  expired: 'expired',
-  targetId: 'targetId',
-  validity: 'validity',
-  updatedAt: 'updatedAt',
-  createdAt: 'createdAt',
-  id: 'id'
-};
-
-exports.Prisma.ActivityScalarFieldEnum = {
+exports.Prisma.ACTIVITYScalarFieldEnum = {
   id: 'id',
   subject: 'subject',
   status: 'status',
@@ -270,27 +288,34 @@ exports.Prisma.ActivityScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
-exports.Prisma.OrgSubscriptionsScalarFieldEnum = {
-  maxMembers: 'maxMembers',
-  editors: 'editors',
-  price: 'price',
-  discount: 'discount',
-  maxViewKeys: 'maxViewKeys',
+exports.Prisma.NOTIFICATIONScalarFieldEnum = {
   id: 'id',
-  tag: 'tag'
+  read: 'read',
+  type: 'type',
+  class: 'class',
+  content: 'content',
+  link: 'link',
+  userId: 'userId',
+  updatedAt: 'updatedAt',
+  createdAt: 'createdAt'
 };
 
-exports.Prisma.ProjectSubscriptionsScalarFieldEnum = {
-  maxMembers: 'maxMembers',
-  editors: 'editors',
-  price: 'price',
-  discount: 'discount',
-  maxViewKeys: 'maxViewKeys',
+exports.Prisma.REQUESTScalarFieldEnum = {
   id: 'id',
-  tag: 'tag'
+  type: 'type',
+  status: 'status',
+  updatedAt: 'updatedAt',
+  createdAt: 'createdAt',
+  from: 'from',
+  target: 'target',
+  towards: 'towards',
+  promise: 'promise',
+  username: 'username',
+  ownername: 'ownername',
+  targetname: 'targetname'
 };
 
-exports.Prisma.SandboxScalarFieldEnum = {
+exports.Prisma.SANDBOXScalarFieldEnum = {
   id: 'id',
   language: 'language',
   status: 'status',
@@ -299,48 +324,117 @@ exports.Prisma.SandboxScalarFieldEnum = {
   projectId: 'projectId'
 };
 
-exports.Prisma.CodeScalarFieldEnum = {
+exports.Prisma.CODEScalarFieldEnum = {
   id: 'id',
   name: 'name',
   type: 'type',
-  path: 'path',
   language: 'language',
   content: 'content',
   projectId: 'projectId',
   parentId: 'parentId',
+  parentName: 'parentName',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.ProjectScalarFieldEnum = {
+exports.Prisma.PUBLISHCODESScalarFieldEnum = {
+  name: 'name',
+  type: 'type',
+  language: 'language',
+  content: 'content',
+  id: 'id',
+  version: 'version',
+  fileId: 'fileId',
+  parentId: 'parentId',
+  publishId: 'publishId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ACTIVITYTIMELINEScalarFieldEnum = {
+  id: 'id',
+  hours: 'hours',
+  day: 'day',
+  month: 'month',
+  year: 'year',
+  userId: 'userId',
+  projectId: 'projectId',
+  totalMinutes: 'totalMinutes',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PROJECTTIMELINEScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  fileId: 'fileId',
+  userId: 'userId',
+  orgId: 'orgId',
+  duration: 'duration',
+  changes: 'changes',
+  version: 'version',
+  edition: 'edition',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  hash: 'hash'
+};
+
+exports.Prisma.PUBLISHScalarFieldEnum = {
+  id: 'id',
+  version: 'version',
+  changes: 'changes',
+  userId: 'userId',
+  message: 'message',
+  ownerId: 'ownerId',
+  projectId: 'projectId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.TRANSFERScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  leafId: 'leafId',
+  userId: 'userId',
+  ownerId: 'ownerId',
+  leafname: 'leafname',
+  username: 'username',
+  ownername: 'ownername',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PROJECTScalarFieldEnum = {
   icon: 'icon',
+  name: 'name',
+  subname: 'subname',
   views: 'views',
   visible: 'visible',
   ownerType: 'ownerType',
   id: 'id',
+  media: 'media',
   ownerId: 'ownerId',
   updatedAt: 'updatedAt',
-  keyRequired: 'keyRequired',
   createdAt: 'createdAt',
   subscriptionsId: 'subscriptionsId',
   about: 'about',
   concept: 'concept',
   allowMirror: 'allowMirror',
   lastRun: 'lastRun',
-  inMist: 'inMist',
   tag: 'tag',
+  inMist: 'inMist',
   expiry: 'expiry',
   streak: 'streak'
 };
 
-exports.Prisma.UserScalarFieldEnum = {
+exports.Prisma.USERScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  about: 'about',
+  status: 'status',
   subname: 'subname',
   icon: 'icon',
   email: 'email',
   password: 'password',
   passkey: 'passkey',
+  media: 'media',
+  autoAddOn: 'autoAddOn',
   type: 'type',
   visible: 'visible',
   blurred: 'blurred',
@@ -358,6 +452,10 @@ exports.Prisma.SortOrder = {
   desc: 'desc'
 };
 
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
 exports.Prisma.QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -367,83 +465,135 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-exports.STATUS = exports.$Enums.STATUS = {
-  FAILED: 'FAILED',
-  SUCCESS: 'SUCCESS',
-  PENDING: 'PENDING'
-};
 
-exports.Role = exports.$Enums.Role = {
-  BASIC: 'BASIC',
-  OWNER: 'OWNER',
-  EDITOR: 'EDITOR',
-  CONTRIBUTOR: 'CONTRIBUTOR'
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
 };
-
-exports.CONTENT = exports.$Enums.CONTENT = {
-  IMG: 'IMG',
-  TEXT: 'TEXT',
-  VIDEO: 'VIDEO',
-  AUDIO: 'AUDIO'
-};
-
-exports.CONTACT = exports.$Enums.CONTACT = {
+exports.CONTACTTYPE = exports.$Enums.CONTACTTYPE = {
   REPORT: 'REPORT',
   MESSAGE: 'MESSAGE',
   ENQUIRY: 'ENQUIRY',
   FEEDBACK: 'FEEDBACK'
 };
 
-exports.NOTIFICATIONTYPE = exports.$Enums.NOTIFICATIONTYPE = {
-  LOGIN: 'LOGIN',
-  PROFILE: 'PROFILE',
-  CONTACT: 'CONTACT'
+exports.CONTENT = exports.$Enums.CONTENT = {
+  TEXT: 'TEXT',
+  AUDIO: 'AUDIO',
+  IMAGE: 'IMAGE',
+  VIDEO: 'VIDEO'
 };
 
-exports.NOTIFICATIONCLASS = exports.$Enums.NOTIFICATIONCLASS = {
-  BLOCK: 'BLOCK',
-  SIGNUP: 'SIGNUP',
-  UPDATE: 'UPDATE',
-  REQUEST: 'REQUEST',
-  RECOVERY: 'RECOVERY',
-  RESPONSE: 'RESPONSE'
+exports.ROLE = exports.$Enums.ROLE = {
+  OWNER: 'OWNER',
+  EDITOR: 'EDITOR',
+  MEMBERS: 'MEMBERS'
 };
 
-exports.SubscriptionTags = exports.$Enums.SubscriptionTags = {
-  PRO: 'PRO',
+exports.TAGS = exports.$Enums.TAGS = {
   MAX: 'MAX',
-  NONE: 'NONE',
+  PRO: 'PRO',
   BASIC: 'BASIC',
   STANDARD: 'STANDARD',
   DEVELOPMENT: 'DEVELOPMENT'
 };
 
-exports.SandboxStatus = exports.$Enums.SandboxStatus = {
-  QUEUED: 'QUEUED',
-  ACTIVE: 'ACTIVE',
+exports.STATUS = exports.$Enums.STATUS = {
   FAILED: 'FAILED',
-  COMPLETED: 'COMPLETED'
+  PENDING: 'PENDING',
+  SUCCESS: 'SUCCESS'
 };
 
-exports.CodeType = exports.$Enums.CodeType = {
+exports.UPDATETYPE = exports.$Enums.UPDATETYPE = {
+  LOGIN: 'LOGIN',
+  CONTACT: 'CONTACT',
+  PROFILE: 'PROFILE',
+  TRANSFER: 'TRANSFER'
+};
+
+exports.UPDATECLASS = exports.$Enums.UPDATECLASS = {
+  BLOCK: 'BLOCK',
+  SIGNUP: 'SIGNUP',
+  UPDATE: 'UPDATE',
+  RECOVERY: 'RECOVERY',
+  TRANSFER: 'TRANSFER'
+};
+
+exports.EXTRACLASS = exports.$Enums.EXTRACLASS = {
+  BLOCK: 'BLOCK',
+  SIGNUP: 'SIGNUP',
+  UPDATE: 'UPDATE',
+  REQUEST: 'REQUEST',
+  RECOVERY: 'RECOVERY',
+  RESPONSE: 'RESPONSE',
+  TRANSFER: 'TRANSFER'
+};
+
+exports.rTYPE = exports.$Enums.rTYPE = {
+  TRANSFER: 'TRANSFER',
+  MEMBERSHIP: 'MEMBERSHIP',
+  RECRUITMENT: 'RECRUITMENT',
+  COLLABORATION: 'COLLABORATION',
+  ROLE_TRANSFER: 'ROLE_TRANSFER'
+};
+
+exports.SANDBOXSTATUS = exports.$Enums.SANDBOXSTATUS = {
+  ACTIVE: 'ACTIVE',
+  FAILED: 'FAILED',
+  QUEUED: 'QUEUED',
+  COMPLETE: 'COMPLETE'
+};
+
+exports.LANGUAGES = exports.$Enums.LANGUAGES = {
+  JS: 'JS',
+  MD: 'MD',
+  PY: 'PY',
+  TS: 'TS',
+  CPP: 'CPP',
+  CSS: 'CSS',
+  HTML: 'HTML',
+  JAVA: 'JAVA',
+  JSON: 'JSON',
+  OTHER: 'OTHER'
+};
+
+exports.CODETYPE = exports.$Enums.CODETYPE = {
   FILE: 'FILE',
   FOLDER: 'FOLDER'
 };
 
-exports.CodeLanguage = exports.$Enums.CodeLanguage = {
-  JS: 'JS',
-  TS: 'TS',
-  PY: 'PY',
-  CPP: 'CPP',
-  CSS: 'CSS',
-  JAVA: 'JAVA',
-  HTML: 'HTML',
-  JSON: 'JSON',
-  OTHER: 'OTHER',
-  MARKDOWN: 'MARKDOWN'
+exports.DAYS = exports.$Enums.DAYS = {
+  SUN: 'SUN',
+  MON: 'MON',
+  TUES: 'TUES',
+  WED: 'WED',
+  THURS: 'THURS',
+  FRI: 'FRI',
+  SAT: 'SAT'
 };
 
-exports.Type = exports.$Enums.Type = {
+exports.MONTHS = exports.$Enums.MONTHS = {
+  JAN: 'JAN',
+  FEB: 'FEB',
+  MAR: 'MAR',
+  APR: 'APR',
+  MAY: 'MAY',
+  JUNE: 'JUNE',
+  JULY: 'JULY',
+  AUG: 'AUG',
+  SEP: 'SEP',
+  OCT: 'OCT',
+  NOV: 'NOV',
+  DEC: 'DEC'
+};
+
+exports.tTYPES = exports.$Enums.tTYPES = {
+  USER: 'USER',
+  PROJECT: 'PROJECT'
+};
+
+exports.USERTYPE = exports.$Enums.USERTYPE = {
   ORG: 'ORG',
   OWNER: 'OWNER',
   REGULAR: 'REGULAR'
@@ -452,38 +602,52 @@ exports.Type = exports.$Enums.Type = {
 exports.MIRROR = exports.$Enums.MIRROR = {
   ALL: 'ALL',
   NONE: 'NONE',
-  USERS: 'USERS'
+  MEMBERS: 'MEMBERS'
 };
 
-exports.Provider = exports.$Enums.Provider = {
-  GOOGLE: 'GOOGLE',
+exports.JOBSTATUS = exports.$Enums.JOBSTATUS = {
+  FULL: 'FULL',
+  HIRING: 'HIRING',
+  OCCUPIED: 'OCCUPIED',
+  AVAILABLE: 'AVAILABLE'
+};
+
+exports.PROVIDER = exports.$Enums.PROVIDER = {
   CUSTOM: 'CUSTOM',
   GITHUB: 'GITHUB',
+  GOOGLE: 'GOOGLE',
   DISCORD: 'DISCORD'
 };
 
 exports.Prisma.ModelName = {
-  Payment: 'Payment',
-  Logs: 'Logs',
   FAQ: 'FAQ',
-  ViewKey: 'ViewKey',
-  orgMember: 'orgMember',
-  projectMember: 'projectMember',
-  chatMember: 'chatMember',
-  Docs: 'Docs',
-  Help: 'Help',
-  Chats: 'Chats',
-  Message: 'Message',
-  Contacts: 'Contacts',
-  Notification: 'Notification',
+  DOCS: 'DOCS',
+  HELPS: 'HELPS',
+  CONTACTS: 'CONTACTS',
+  MESSAGE: 'MESSAGE',
+  CHATS: 'CHATS',
   OTP: 'OTP',
-  Activity: 'Activity',
-  OrgSubscriptions: 'OrgSubscriptions',
-  ProjectSubscriptions: 'ProjectSubscriptions',
-  Sandbox: 'Sandbox',
-  Code: 'Code',
-  Project: 'Project',
-  user: 'user'
+  LOGS: 'LOGS',
+  VIEWKEY: 'VIEWKEY',
+  ORGMEMBER: 'ORGMEMBER',
+  PROJECTMEMBER: 'PROJECTMEMBER',
+  Collaborator: 'Collaborator',
+  CHATMEMBER: 'CHATMEMBER',
+  ORGSUBSCRIPTIONS: 'ORGSUBSCRIPTIONS',
+  PROJECTSUBSCRIPTIONS: 'PROJECTSUBSCRIPTIONS',
+  PAYMENTS: 'PAYMENTS',
+  ACTIVITY: 'ACTIVITY',
+  NOTIFICATION: 'NOTIFICATION',
+  REQUEST: 'REQUEST',
+  SANDBOX: 'SANDBOX',
+  CODE: 'CODE',
+  PUBLISHCODES: 'PUBLISHCODES',
+  ACTIVITYTIMELINE: 'ACTIVITYTIMELINE',
+  PROJECTTIMELINE: 'PROJECTTIMELINE',
+  PUBLISH: 'PUBLISH',
+  TRANSFER: 'TRANSFER',
+  PROJECT: 'PROJECT',
+  USER: 'USER'
 };
 
 /**
